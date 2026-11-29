@@ -4,12 +4,9 @@ const IMG = `${process.env.PUBLIC_URL}/images/`;
 export const HOME_TEXT = {
   welcome: 'Welcome to my',
   reelTitle: 'Pick a reel',
-  reelHint: 'Hover a ticket to preview it on the TV. Each one opens its own page of projects.',
-  btsTitle: 'Behind the scenes',
-  btsLead:
-    'A former gymnast turned UX/UI designer, event planner, and creative. I love turning ideas into experiences and stories into something people can feel.',
-  btsBody:
-    'Before screens there was the gym floor. I grew up in rhythmic gymnastics and still coach it at Wadi Degla Club. Every routine is a story with a beginning, a middle and a landing, and I design the same way.',
+  reelHint: 'Nine channels, one for every kind of work. Hover a channel to preview it on the TV.',
+  showingTitle: 'Now showing',
+  showingLead: 'Selected projects, from research and screens to code and the stage.',
   kitTitle: 'The kit',
   kitLead: 'The software I design, build and edit with.',
   creditsTitle: 'End Credits.',
@@ -17,50 +14,37 @@ export const HOME_TEXT = {
   copyright: '© 2026 Lamar Shehab El Din Hamed. No part of this broadcast may be reproduced.',
 };
 
-export const CHANNELS = [
-  {
-    id: 'ui-ux',
-    number: '1',
-    name: 'UI/UX design',
-    list: 'Falcon CPM website, Cairo Governorate Portal redesign',
-    screenTitle: 'UI/UX',
-    screenLine: 'websites & apps',
-    image: `${IMG}falcon-home.jpg`,
-  },
-  {
-    id: 'photography',
-    number: '2',
-    name: 'Photography',
-    list: 'Two photo series, coming to the reel soon',
-    screenTitle: 'Photo',
-    screenLine: 'two series in the edit',
-    image: `${IMG}still-gymnast.jpg`,
-  },
-  {
-    id: 'events',
-    number: '3',
-    name: 'Event planning',
-    list: 'Artistic Gymnastics World Cup, TEDx, a film screening for seniors',
-    screenTitle: 'Events',
-    screenLine: 'world cup, tedx, film night',
-    image: `${IMG}still-4.jpg`,
-  },
+// The nine channels (project categories), in the order they appear on the TV guide.
+// `image` is only set where there is real work to show; empty channels play colour bars.
+export const CATEGORIES = [
+  { id: 'ux-research', number: '1', name: 'UX research', short: 'Research', projects: ['Cairo Governorate Portal', 'AWG athlete app'] },
+  { id: '3d-design', number: '2', name: '3D design', short: '3D', projects: [] },
+  { id: 'ui-ux-design', number: '3', name: 'UX/UI design', short: 'UX/UI', projects: ['Cairo Governorate Portal redesign', 'AWG athlete app'] },
+  { id: 'xr-design', number: '4', name: 'XR design', short: 'XR', projects: [] },
+  { id: 'coding', number: '5', name: 'Coding & development', short: 'Code', projects: ['Falcon CPM website', 'EUI Festival website', 'This portfolio'], image: `${IMG}falcon-home.jpg` },
+  { id: 'game-ui-ux', number: '6', name: 'Game UI/UX', short: 'Games', projects: [] },
+  { id: 'branding', number: '7', name: 'Graphic design & branding', short: 'Brand', projects: ['AWG brand identity', 'Lamar personal brand'] },
+  { id: 'photography', number: '8', name: 'Photography', short: 'Photo', projects: ['Two photo series'] },
+  { id: 'events', number: '9', name: 'Event planning', short: 'Events', projects: ['Artistic Gymnastics World Cup', 'TEDx', 'Film screening for seniors'], image: `${IMG}still-1.jpg` },
+];
+
+// Featured on the Home page "Now showing" strip. Later these come from Supabase (projects table).
+export const FEATURED = [
+  { slug: 'falcon-cpm', title: 'Falcon CPM', kind: 'Website', category: 'Coding & development', year: '2026', image: `${IMG}falcon-projects.jpg` },
+  { slug: 'cairo-governorate-portal', title: 'Cairo Governorate Portal', kind: 'Redesign', category: 'UX research · UX/UI', year: '2026', poster: 'Cairo' },
+  { slug: 'awg', title: 'AWG', kind: 'Athlete wellbeing app', category: 'UX/UI · Branding', year: '2027', poster: 'AWG.' },
+  { slug: 'tedx-the-unsaid-goodbye', title: 'The Unsaid Goodbye', kind: 'TEDx talk', category: 'Events', year: '2026', image: `${IMG}still-1.jpg` },
+  { slug: 'eui-festival', title: 'EUI Festival', kind: 'Website', category: 'Coding & development', year: '2026', poster: 'Fest' },
 ];
 
 export const STILLS = [
   { src: `${IMG}still-1.jpg`, alt: 'Lamar giving her TEDx talk on stage' },
   { src: `${IMG}still-2.jpg`, alt: 'Lamar in sunglasses with an iced drink' },
   { src: `${IMG}still-3.jpg`, alt: 'A rhythmic gymnast mid-routine with a ball' },
-  { src: `${IMG}still-4.jpg`, alt: 'Lamar at the Milestones event she organised' },
+  { src: `${IMG}still-4.jpg`, alt: 'Lamar at the Milestones event' },
 ];
 
 export const PORTRAIT = `${IMG}lamar-portrait.png`;
-
-export const BTS_PHOTOS = [
-  { src: `${IMG}still-1.jpg`, alt: 'On stage at TEDx' },
-  { src: `${IMG}still-4.jpg`, alt: 'At the Milestones event' },
-  { src: `${IMG}still-gymnast.jpg`, alt: 'Rhythmic gymnastics' },
-];
 
 export const TOOLS = [
   { id: 'figma', tag: 'DESIGN', name: 'Figma', use: 'Interface design and prototyping' },
@@ -89,7 +73,7 @@ export const SOCIALS = [
 
 export const CHAPTERS = [
   { id: 'lamar', label: 'Lamar' },
-  { id: 'behind-the-scenes', label: 'Behind the scenes' },
-  { id: 'projects', label: 'Projects' },
+  { id: 'channels', label: 'Channels' },
+  { id: 'now-showing', label: 'Now showing' },
   { id: 'credits', label: 'Credits' },
 ];

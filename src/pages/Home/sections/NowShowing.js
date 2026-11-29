@@ -1,0 +1,49 @@
+import { Link } from 'react-router-dom';
+import { FEATURED } from '../data';
+
+function Poster({ project, index }) {
+  return (
+    <li className="poster" style={{ '--i': index }}>
+      <Link to={`/projects/${project.slug}`} className="poster__link">
+        <span className="poster__frame">
+          {project.image ? (
+            <img className="poster__image" src={project.image} alt="" loading="lazy" />
+          ) : (
+            <span className="poster__type" aria-hidden="true">{project.poster}</span>
+          )}
+          <span className="poster__no" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        </span>
+        <span className="poster__info">
+          <span className="poster__cat">{project.category}</span>
+          <span className="poster__title">{project.title}</span>
+          <span className="poster__meta">
+            <span>{project.kind}</span>
+            <span>{project.year}</span>
+          </span>
+        </span>
+        <span className="poster__cta">Watch <i aria-hidden="true">→</i></span>
+      </Link>
+    </li>
+  );
+}
+
+export default function NowShowing({ text }) {
+  return (
+    <section id="now-showing" className="showing" aria-labelledby="showing-title">
+      <header className="showing__head">
+        <div>
+          <h2 id="showing-title" className="showing__title" data-reveal>{text.showingTitle}</h2>
+          <p className="showing__lead" data-reveal>{text.showingLead}</p>
+        </div>
+        <Link to="/projects" className="showing__all">
+          See all projects <i aria-hidden="true">→</i>
+        </Link>
+      </header>
+      <ol className="showing__strip">
+        {FEATURED.map((p, i) => (
+          <Poster key={p.slug} project={p} index={i} />
+        ))}
+      </ol>
+    </section>
+  );
+}

@@ -5,7 +5,7 @@ import PlayerBar from './PlayerBar';
 import Hero from './sections/Hero';
 import PickAReel from './sections/PickAReel';
 import Lamar from './sections/Lamar';
-import BehindTheScenes from './sections/BehindTheScenes';
+import NowShowing from './sections/NowShowing';
 import TheKit from './sections/TheKit';
 import EndCredits from './sections/EndCredits';
 import './Home.css';
@@ -31,7 +31,7 @@ export default function Home({ ready = true }) {
             <Hero text={text} />
             <PickAReel text={text} />
             <Lamar />
-            <BehindTheScenes text={text} />
+            <NowShowing text={text} />
             <TheKit text={text} />
             <EndCredits text={text} />
           </main>
