@@ -5,6 +5,8 @@ import Nav from './components/Nav/Nav';
 import PageTransition from './components/PageTransition/PageTransition';
 import Home from './pages/Home/Home';
 import NotFound from './pages/NotFound/NotFound';
+import Contact from './pages/Contact/Contact';
+import FAQ from './pages/FAQ/FAQ';
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -17,7 +19,9 @@ export default function App() {
       <PageTransition />
       <Routes>
         <Route path="/" element={<Home ready={ready} />} />
-        {/* About, Projects, Categories, Contact, CV, FAQ and Thank you are added here next. */}
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/faq" element={<FAQ />} />
+        {/* About, Projects, Categories, CV and Thank you are added here next. */}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
