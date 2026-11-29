@@ -1,0 +1,161 @@
+/* Countdown leader between pages: 3 · 2 · 1, then it slides off to the left. */
+.leader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  background: var(--ink);
+  transition: transform 600ms var(--ease-in-out);
+}
+.leader.is-out {
+  transform: translateX(-102%);
+}
+
+/* sprocket holes rolling down both sides */
+.leader__side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 12px, rgba(239, 230, 214, 0.85) 12px 30px, transparent 30px 40px);
+  background-size: 14px 40px;
+  background-repeat: repeat-y;
+  background-position: center 0;
+  animation: leader-roll 400ms linear infinite;
+}
+.leader__side--left { left: 0; }
+.leader__side--right { right: 0; }
+@keyframes leader-roll {
+  to { background-position: center 40px; }
+}
+
+.leader__flicker {
+  position: absolute;
+  inset: 0 34px;
+  background: radial-gradient(ellipse at center, #3a2e2a 0%, var(--ink) 70%);
+  animation: leader-flicker 160ms steps(2) infinite;
+}
+@keyframes leader-flicker {
+  50% { opacity: 0.86; }
+}
+.leader__scratch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(239, 230, 214, 0.35);
+}
+.leader__scratch--a { left: 28%; }
+.leader__scratch--b { left: 71%; opacity: 0.5; }
+
+.leader__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+/* the dial */
+.leader__dial {
+  position: relative;
+  height: min(52vh, 420px);
+  aspect-ratio: 1 / 1;
+  border: 3px solid var(--cream);
+  border-radius: 50%;
+}
+.leader__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(rgba(239, 230, 214, 0.3) var(--deg), transparent var(--deg));
+  animation: leader-sweep 400ms linear forwards;
+}
+@property --deg {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes leader-sweep {
+  from { --deg: 0deg; }
+  to { --deg: 360deg; }
+}
+.leader__ring {
+  position: absolute;
+  inset: 12%;
+  border: 2px solid rgba(239, 230, 214, 0.65);
+  border-radius: 50%;
+}
+.leader__cross {
+  position: absolute;
+  background: rgba(239, 230, 214, 0.65);
+}
+.leader__cross--h { left: -14%; right: -14%; top: 50%; height: 2px; }
+.leader__cross--v { top: -14%; bottom: -14%; left: 50%; width: 2px; }
+.leader__num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-label);
+  font-size: min(30vh, 250px);
+  line-height: 1;
+  color: var(--cream);
+  animation: leader-pop 380ms ease-out both;
+}
+@keyframes leader-pop {
+  from { transform: scale(1.25); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.leader__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.leader__next {
+  font-family: var(--font-label);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--pink);
+}
+.leader__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(30px, 5vh, 44px);
+  line-height: 1;
+  color: var(--cream);
+}
+
+.leader__skip {
+  position: absolute;
+  right: 50px;
+  bottom: 26px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid rgba(239, 230, 214, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream-dim);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.leader__skip:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+.leader.is-out .leader__skip { opacity: 0; }
+
+@media (max-width: 600px) {
+  .leader__side { width: 22px; background-size: 10px 40px; }
+  .leader__flicker { inset: 0 22px; }
+  .leader__dial { height: min(44vh, 72vw); }
+  .leader__skip { right: 32px; }
+}

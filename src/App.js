@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Preloader from './components/Preloader/Preloader';
 import Nav from './components/Nav/Nav';
+import PageTransition from './components/PageTransition/PageTransition';
 import Home from './pages/Home/Home';
 import NotFound from './pages/NotFound/NotFound';
 
@@ -13,6 +14,7 @@ export default function App() {
     <>
       {!ready && <Preloader onDone={handleDone} />}
       <Nav />
+      <PageTransition />
       <Routes>
         <Route path="/" element={<Home ready={ready} />} />
         {/* About, Projects, Categories, Contact, CV, FAQ and Thank you are added here next. */}
