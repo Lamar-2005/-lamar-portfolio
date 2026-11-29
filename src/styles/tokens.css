@@ -1,0 +1,25 @@
+/* Design tokens, taken from the Figma file (HOME frame, 7960 x 832). */
+:root {
+  --film: #1c1415;
+  --ink: #1c1415;
+  --ink-soft: #2a2324;
+  --cream: #efe6d6;
+  --cream-dim: #d9c9b0;
+  --oxblood: #690e0e;
+  --red-dark: #5c0b10;
+  --cherry: #b0121b;
+  --pink: #f2a7a0;
+  --blush: #fbe3dd;
+  --taupe: #8e7e64;
+  --mocha: #4a3d38;
+  --muted: #a8968a;
+  --tv-shell: #c8b89d;
+
+  --font-display: 'Bodoni Moda', Didot, 'Times New Roman', serif;
+  --font-label: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-screen: 'VT323', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
+}

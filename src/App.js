@@ -1,17 +1,21 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import Preloader from './components/Preloader';
-import Home from './pages/Home';
+import Preloader from './components/Preloader/Preloader';
+import Nav from './components/Nav/Nav';
+import Home from './pages/Home/Home';
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false);
+  const [ready, setReady] = useState(false);
+  const handleDone = useCallback(() => setReady(true), []);
+
   return (
     <>
-      {!loaded && <Preloader onDone={() => setLoaded(true)} />}
+      {!ready && <Preloader onDone={handleDone} />}
+      <Nav />
       <Routes>
-        <Route path="/" element={<Home />} />
-        {/* More pages (About, Projects, Categories, Contact, CV, FAQ, 404...) get added here next. */}
-        <Route path="*" element={<Home />} />
+        <Route path="/" element={<Home ready={ready} />} />
+        {/* About, Projects, Categories, Contact, CV, FAQ, Thank you and 404 are added here next. */}
+        <Route path="*" element={<Home ready={ready} />} />
       </Routes>
     </>
   );
