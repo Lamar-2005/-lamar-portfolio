@@ -5,17 +5,6 @@
   padding: 74px 24px 36px;
   background: #141011;
 }
-.contact__holes {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 8px;
-  opacity: 0.9;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(90deg, var(--cream) 0 16px, transparent 16px 29px);
-}
-.contact__holes--top { top: 14px; }
-.contact__holes--bottom { bottom: 14px; }
 
 .contact__strip {
   display: flex;
@@ -41,25 +30,30 @@
   flex-direction: column;
   gap: 16px;
 }
+/* cinema marquee: a row of bulbs chasing across the top of the box office */
+.marquee {
+  display: flex;
+  justify-content: space-between;
+  margin: -12px -6px 6px;
+}
+.marquee i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #6e3a2a;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+  animation: bulb 1.8s steps(1) infinite;
+  animation-delay: calc(var(--i) * -0.1s);
+}
+@keyframes bulb {
+  0%, 66% { background: #6e3a2a; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.3); }
+  67%, 100% { background: #f6d98c; box-shadow: 0 0 10px 2px rgba(246, 217, 140, 0.7); }
+}
 .contact__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-family: var(--font-label);
   font-size: 14px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--pink);
-}
-.contact__eyebrow i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #7bd389;
-  box-shadow: 0 0 8px #7bd389;
-  animation: open-blink 2s ease-in-out infinite;
-}
-@keyframes open-blink {
-  50% { opacity: 0.35; }
 }
 .contact__title {
   margin: 0;
@@ -107,45 +101,42 @@
   flex-direction: column;
   gap: 8px;
 }
-.contact__social-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.social {
+.contact__social-list {
   display: flex;
-  min-height: 48px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: var(--cream);
-  color: var(--ink);
-  text-decoration: none;
-  transition: transform 0.25s var(--ease-out);
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.social:hover,
-.social:focus-visible {
-  transform: translateX(6px);
-}
-.social__stub {
-  flex: 0 0 48px;
-  display: grid;
-  place-items: center;
-  border-right: 2px dashed var(--cream);
-  background: var(--ink);
+.contact__social-list a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
   color: var(--cream);
-  font-family: var(--font-label);
-  font-size: 13px;
-  transition: background 0.25s;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1.2;
+  text-decoration: none;
+  background: linear-gradient(var(--pink), var(--pink)) no-repeat 0 100% / 0 2px;
+  transition: color 0.25s, background-size 0.4s var(--ease-out);
 }
-.social:hover .social__stub {
-  background: var(--cherry);
+.contact__social-list i {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--pink);
+  transition: transform 0.3s var(--ease-out);
 }
-.social__label {
-  display: flex;
-  align-items: center;
-  padding: 0 10px;
-  font-weight: 600;
-  font-size: 14px;
+.contact__social-list a:hover {
+  color: var(--pink);
+  background-size: 100% 2px;
+}
+.contact__social-list a:hover i {
+  transform: translate(3px, -3px);
 }
 
 /* ---------- right ---------- */
@@ -168,7 +159,10 @@
   max-width: 780px;
   display: flex;
   border-radius: 14px;
-  background: #fbf7ef;
+  background:
+    radial-gradient(rgba(120, 90, 60, 0.05) 1px, transparent 1px) 0 0 / 4px 4px,
+    #fbf7ef;
+  transform: rotate(-0.5deg);
   box-shadow: 0 0 0 2px var(--ink), 0 26px 40px -26px rgba(28, 20, 21, 0.6);
 }
 .ticket-form__body {
@@ -313,6 +307,7 @@
 
 /* the stub */
 .ticket-form__stub {
+  position: relative;
   flex: 0 0 210px;
   display: flex;
   flex-direction: column;
@@ -324,6 +319,21 @@
   background: var(--cream);
   transition: transform 0.7s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.7s;
 }
+.ticket-form__stub::before,
+.ticket-form__stub::after {
+  /* the punched notches at either end of the tear line */
+  content: '';
+  position: absolute;
+  left: -15px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  clip-path: inset(0 0 0 0);
+}
+.ticket-form__stub::before { top: -15px; clip-path: inset(50% 0 0 0); }
+.ticket-form__stub::after { bottom: -15px; clip-path: inset(0 0 50% 0); }
 .ticket-form__stub.is-torn {
   transform: translate(40px, 30px) rotate(14deg);
   opacity: 0;
@@ -479,8 +489,9 @@
   .contact { padding: 84px 10px 32px; }
   .contact__info { padding: 32px 22px; }
   .contact__title { font-size: clamp(44px, 13vw, 84px); }
-  .contact__social-row { grid-template-columns: 1fr; }
-  .ticket-form { flex-direction: column; }
+  .contact__social-list a { font-size: 26px; }
+  .ticket-form { flex-direction: column; transform: none; }
+  .ticket-form__stub::before, .ticket-form__stub::after { display: none; }
   .ticket-form__body { padding: 22px 18px; }
   .ticket-form__two { grid-template-columns: minmax(0, 1fr); }
   .ticket-form__stub {

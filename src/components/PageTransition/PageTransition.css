@@ -16,9 +16,9 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 34px;
-  background-image: repeating-linear-gradient(to bottom, transparent 0 12px, rgba(239, 230, 214, 0.85) 12px 30px, transparent 30px 40px);
-  background-size: 14px 40px;
+  width: calc(var(--hole-h) + var(--hole-inset) * 2);
+  background-image: repeating-linear-gradient(to bottom, var(--cream) 0 var(--hole-w), transparent var(--hole-w) var(--hole-pitch));
+  background-size: var(--hole-h) var(--hole-pitch);
   background-repeat: repeat-y;
   background-position: center 0;
   animation: leader-roll 400ms linear infinite;
@@ -26,12 +26,12 @@
 .leader__side--left { left: 0; }
 .leader__side--right { right: 0; }
 @keyframes leader-roll {
-  to { background-position: center 40px; }
+  to { background-position: center var(--hole-pitch); }
 }
 
 .leader__flicker {
   position: absolute;
-  inset: 0 34px;
+  inset: 0 calc(var(--hole-h) + var(--hole-inset) * 2);
   background: radial-gradient(ellipse at center, #3a2e2a 0%, var(--ink) 70%);
   animation: leader-flicker 160ms steps(2) infinite;
 }
@@ -154,8 +154,7 @@
 .leader.is-out .leader__skip { opacity: 0; }
 
 @media (max-width: 600px) {
-  .leader__side { width: 22px; background-size: 10px 40px; }
-  .leader__flicker { inset: 0 22px; }
+
   .leader__dial { height: min(44vh, 72vw); }
   .leader__skip { right: 32px; }
 }

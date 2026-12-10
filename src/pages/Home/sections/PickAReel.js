@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../data';
+import { playChannelSwitch } from '../../../lib/sound';
 
 function countLabel(c) {
   if (!c.projects.length) return 'Soon';
@@ -82,6 +83,16 @@ function Tv({ channel, onTune, onStep }) {
 export default function PickAReel({ text }) {
   const [index, setIndex] = useState(null);
   const channel = index === null ? null : CATEGORIES[index];
+  const first = useRef(true);
+
+  // click + static every time the channel changes
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    playChannelSwitch();
+  }, [index]);
   const step = (dir) =>
     setIndex((i) => (i === null ? (dir > 0 ? 0 : CATEGORIES.length - 1) : (i + dir + CATEGORIES.length) % CATEGORIES.length));
 

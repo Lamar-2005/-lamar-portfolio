@@ -1,0 +1,15 @@
+.film-holes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--hole-h);
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, var(--cream) 0 var(--hole-w), transparent var(--hole-w) var(--hole-pitch));
+  background-position: var(--hole-x) 0;
+}
+.film-holes--top {
+  top: var(--hole-inset);
+}
+.film-holes--bottom {
+  bottom: var(--hole-inset);
+}

@@ -65,6 +65,41 @@
   color: var(--cream);
 }
 
+/* sound on / off */
+.nav__sound {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.nav__sound:hover {
+  background: rgba(239, 230, 214, 0.08);
+  color: var(--cream);
+}
+.nav__sound.is-on {
+  color: var(--pink);
+}
+.nav__sound .nav__wave,
+.nav__sound .nav__mute {
+  transition: opacity 0.2s;
+}
+.nav__sound .nav__wave { opacity: 0; }
+.nav__sound.is-on .nav__wave { opacity: 1; }
+.nav__sound.is-on .nav__mute { opacity: 0; }
+.nav__sound.is-on .nav__wave--2 {
+  animation: nav-wave 1.6s ease-in-out infinite;
+}
+@keyframes nav-wave {
+  50% { opacity: 0.25; }
+}
+
 /* mobile toggle */
 .nav__toggle {
   display: none;

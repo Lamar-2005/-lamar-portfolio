@@ -1,14 +1,54 @@
+import { useRef } from 'react';
 import { ReactComponent as PortfolioScript } from '../portfolio-script.svg';
 
+/**
+ * The hero is a CRT screen: it switches on, the picture settles, and a curved
+ * pane of glass sits in front with a reflection that follows the cursor.
+ */
 export default function Hero({ text }) {
+  const ref = useRef(null);
+
+  const onMove = (e) => {
+    const box = ref.current.getBoundingClientRect();
+    ref.current.style.setProperty('--gx', ((e.clientX - box.left) / box.width).toFixed(3));
+    ref.current.style.setProperty('--gy', ((e.clientY - box.top) / box.height).toFixed(3));
+  };
+  const onLeave = () => {
+    ref.current.style.setProperty('--gx', 0.3);
+    ref.current.style.setProperty('--gy', 0.25);
+  };
+
   return (
-    <section id="lamar" className="hero" aria-label="Welcome">
-      <div className="hero__screen" data-reveal>
-        <h1 className="hero__title">
-          <span className="hero__welcome">{text.welcome}</span>
-          <span className="visually-hidden">Portfolio</span>
-          <PortfolioScript className="hero__script" aria-hidden="true" focusable="false" />
-        </h1>
+    <section id="lamar" className="hero" aria-label="Welcome" ref={ref} onMouseMove={onMove} onMouseLeave={onLeave}>
+      <div className="hero__screen">
+        <div className="hero__picture">
+          <h1 className="hero__title">
+            <span className="hero__welcome">
+              {text.welcome.split(' ').map((w, i) => (
+                <span key={i} className="hero__word" style={{ '--i': i }}>{w}&nbsp;</span>
+              ))}
+            </span>
+            <span className="visually-hidden">Portfolio</span>
+            <PortfolioScript className="hero__script" aria-hidden="true" focusable="false" />
+          </h1>
+        </div>
+
+        {/* on-screen display, like a TV channel banner */}
+        <div className="hero__osd" aria-hidden="true">
+          <span className="hero__osd-ch">CH 01 · LAMAR</span>
+          <span className="hero__osd-rec"><i />PLAY</span>
+        </div>
+        <div className="hero__osd hero__osd--bottom" aria-hidden="true">
+          <span>AV-1</span>
+          <span>scroll or drag →</span>
+        </div>
+
+        {/* the glass: scanlines, grain, a rolling bar, the curved reflection and vignette */}
+        <div className="hero__scanlines" aria-hidden="true" />
+        <div className="hero__grain" aria-hidden="true" />
+        <div className="hero__roll" aria-hidden="true" />
+        <div className="hero__glass" aria-hidden="true" />
+        <div className="hero__power" aria-hidden="true" />
       </div>
     </section>
   );

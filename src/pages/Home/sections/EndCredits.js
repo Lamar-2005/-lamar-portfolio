@@ -72,14 +72,24 @@ export default function EndCredits({ text }) {
           </div>
         </div>
         <div className="credits__footer">
-          <div className="credits__links">
-            <a href={`mailto:${text.email}`}>{text.email}</a>
-            {SOCIALS.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>
-            ))}
+          <div className="credits__contact">
+            <span className="credits__label">SAY HELLO</span>
+            <a className="credits__email" href={`mailto:${text.email}`}>{text.email}</a>
           </div>
-          <Link to="/contact" className="credits__cta">Book a screening</Link>
-          <p className="credits__copyright">{text.copyright}</p>
+          <ul className="credits__socials">
+            {SOCIALS.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noreferrer">
+                  {s.label}
+                  <i aria-hidden="true">↗</i>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="credits__bottom">
+            <Link to="/contact" className="credits__cta">Book a screening</Link>
+            <p className="credits__copyright">{text.copyright}</p>
+          </div>
         </div>
       </div>
     </section>

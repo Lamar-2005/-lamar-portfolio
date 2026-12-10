@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sendMessage } from '../../lib/messages';
+import FilmHoles from '../../components/FilmHoles/FilmHoles';
 import './Contact.css';
 
 const EMAIL = 'Lamarshehab01@gmail.com';
@@ -80,14 +81,16 @@ export default function Contact() {
 
   return (
     <div className="contact">
-      <div className="contact__holes contact__holes--top" aria-hidden="true" />
-      <div className="contact__holes contact__holes--bottom" aria-hidden="true" />
+      <FilmHoles />
 
       <div className="contact__strip">
         {/* LEFT: who + where */}
         <section className="contact__info" aria-labelledby="contact-title">
           <div className="contact__intro">
-            <span className="contact__eyebrow"><i aria-hidden="true" />BOX OFFICE · OPEN</span>
+            <div className="marquee" aria-hidden="true">
+              {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ '--i': i }} />)}
+            </div>
+            <span className="contact__eyebrow">BOX OFFICE · NOW OPEN</span>
             <h1 id="contact-title" className="contact__title">Book a<br />screening</h1>
             <p className="contact__lead">
               A website, a brand, a shoot or an event? Tell me what you have in mind and I&apos;ll get back to you.
@@ -111,14 +114,16 @@ export default function Contact() {
 
           <div className="contact__socials">
             <span className="contact__label">FIND ME ON</span>
-            <div className="contact__social-row">
+            <ul className="contact__social-list">
               {SOCIALS.map((s) => (
-                <a key={s.label} className="social" href={s.href} target="_blank" rel="noreferrer">
-                  <span className="social__stub">{s.stub}</span>
-                  <span className="social__label">{s.label}</span>
-                </a>
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noreferrer">
+                    {s.label}
+                    <i aria-hidden="true">↗</i>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 

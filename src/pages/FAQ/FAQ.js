@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useFaqs from '../../lib/useFaqs';
 import { FAQS, TOPICS } from './faqData';
+import FilmHoles from '../../components/FilmHoles/FilmHoles';
 import './FAQ.css';
 
 function useTypewriter(text, active) {
@@ -52,13 +53,16 @@ function Scene({ faq, number, open, onToggle, query }) {
           <span>
             {String(number).padStart(2, '0')}.&nbsp;&nbsp;INT. AFTER THE SCREENING — {faq.time}
           </span>
-          <span className="scene__play">{open ? '■ stop scene' : '▶ play scene'}</span>
+          <span className="scene__play">
+            <i className="scene__icon" aria-hidden="true" />
+            {open ? 'STOP SCENE' : 'PLAY SCENE'}
+          </span>
         </span>
         <span className="scene__cue">{faq.asker}</span>
         <span className="scene__line">{mark(faq.question)}</span>
       </button>
-      {open && (
-        <div id={id} className="scene__reply" role="region" aria-label={`Lamar: ${faq.answer}`}>
+      <div id={id} className="scene__body" role="region" aria-label={`Lamar: ${faq.answer}`} aria-hidden={!open}>
+        <div className="scene__reply">
           <p className="scene__cue">LAMAR</p>
           <p className="scene__paren">({faq.direction})</p>
           <p className="scene__line" aria-hidden="true">
@@ -66,7 +70,7 @@ function Scene({ faq, number, open, onToggle, query }) {
             {typing && <span className="scene__caret" />}
           </p>
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -99,8 +103,7 @@ export default function FAQ() {
 
   return (
     <div className="faq">
-      <div className="faq__holes faq__holes--top" aria-hidden="true" />
-      <div className="faq__holes faq__holes--bottom" aria-hidden="true" />
+      <FilmHoles />
 
       <div className="faq__strip">
         {/* LEFT */}
@@ -115,34 +118,43 @@ export default function FAQ() {
 
           <div className="faq__tools">
             <label className="faq__search">
-              <span className="visually-hidden">Search the questions</span>
-              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                <circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="2" />
-                <path d="M12 12 L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-              <input
-                type="search"
-                placeholder="Search the script"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setOpen(-1);
-                }}
-              />
+              <span className="faq__search-label">SEARCH THE SCRIPT</span>
+              <span className="faq__search-line">
+                <input
+                  type="search"
+                  placeholder="type a word, like price"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setOpen(-1);
+                  }}
+                />
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="2" />
+                  <path d="M12 12 L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </span>
             </label>
-            <div className="faq__topics" role="group" aria-label="Filter scenes by topic">
-              {TOPICS.map((t) => {
+
+            <div className="callsheet" role="group" aria-label="Filter scenes by topic">
+              <span className="callsheet__head">
+                <span>CALL SHEET</span>
+                <span>SCENES</span>
+              </span>
+              {TOPICS.map((t, i) => {
                 const count = t.id === 'all' ? numbered.length : numbered.filter((f) => f.topic === t.id).length;
                 return (
                   <button
                     key={t.id}
                     type="button"
-                    className="topic"
+                    className="callsheet__row"
                     aria-pressed={topic === t.id}
                     onClick={() => pickTopic(t.id)}
                   >
-                    <span className="topic__stub">{String(count).padStart(2, '0')}</span>
-                    <span className="topic__label">{t.label}</span>
+                    <span className="callsheet__num">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="callsheet__label">{t.label}</span>
+                    <span className="callsheet__dots" aria-hidden="true" />
+                    <span className="callsheet__count">{String(count).padStart(2, '0')}</span>
                   </button>
                 );
               })}

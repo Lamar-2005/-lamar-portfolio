@@ -20,6 +20,14 @@
   --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --font-screen: 'VT323', ui-monospace, monospace;
 
+  /* sprocket holes: the Home frame's holes (40.81 x 16.55 every 67.37 on an 832px frame),
+     scaled to the window height so they match on every page */
+  --hole-w: calc(100vh * 40.81 / 832);
+  --hole-h: calc(100vh * 16.55 / 832);
+  --hole-pitch: calc(100vh * 67.37 / 832);
+  --hole-inset: calc(100vh * 16.14 / 832);
+  --hole-x: calc(100vh * 27.58 / 832);
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
 }

@@ -8,17 +8,6 @@
   background: #141011;
 }
 
-.no-signal__holes {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 9px;
-  opacity: 0.9;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(90deg, var(--cream) 0 17px, transparent 17px 31px);
-}
-.no-signal__holes--top { top: 16px; }
-.no-signal__holes--bottom { bottom: 16px; }
 
 .no-signal__screen {
   --split: 0em;
@@ -36,7 +25,82 @@
   inset: 0;
   display: flex;
   flex-direction: column;
+  animation: ns-vhold 6s steps(1) infinite;
 }
+/* every few seconds the picture loses vertical hold for a frame */
+@keyframes ns-vhold {
+  0%, 100% { transform: none; }
+  71% { transform: translateY(-3%); }
+  72% { transform: translateY(2%); }
+  73% { transform: none; }
+}
+
+/* glitch slices: thin bands of the picture that tear sideways */
+.no-signal__glitch {
+  clip-path: inset(50% 0 50% 0);
+  animation: none;
+}
+.no-signal__glitch--a {
+  filter: saturate(1.6) hue-rotate(-18deg);
+  animation: ns-slice-a 3.1s steps(1) infinite;
+}
+.no-signal__glitch--b {
+  filter: brightness(1.25) hue-rotate(25deg);
+  animation: ns-slice-b 4.3s steps(1) infinite;
+}
+@keyframes ns-slice-a {
+  0%, 100% { clip-path: inset(50% 0 50% 0); transform: none; }
+  12% { clip-path: inset(18% 0 74% 0); transform: translateX(-6%); }
+  14% { clip-path: inset(61% 0 31% 0); transform: translateX(4%); }
+  16% { clip-path: inset(50% 0 50% 0); transform: none; }
+  58% { clip-path: inset(8% 0 86% 0); transform: translateX(9%); }
+  60% { clip-path: inset(40% 0 52% 0); transform: translateX(-3%); }
+  62% { clip-path: inset(50% 0 50% 0); transform: none; }
+}
+@keyframes ns-slice-b {
+  0%, 100% { clip-path: inset(50% 0 50% 0); transform: none; }
+  33% { clip-path: inset(72% 0 20% 0); transform: translateX(7%); }
+  35% { clip-path: inset(27% 0 67% 0); transform: translateX(-8%); }
+  37% { clip-path: inset(50% 0 50% 0); transform: none; }
+  81% { clip-path: inset(55% 0 36% 0); transform: translateX(-5%); }
+  82% { clip-path: inset(85% 0 9% 0); transform: translateX(6%); }
+  84% { clip-path: inset(50% 0 50% 0); transform: none; }
+}
+
+/* colour split: a pink copy that slips out of register now and then */
+.no-signal__split {
+  mix-blend-mode: screen;
+  opacity: 0;
+  filter: sepia(1) saturate(4) hue-rotate(-30deg);
+  animation: ns-split 3.7s steps(1) infinite;
+}
+@keyframes ns-split {
+  0%, 100% { opacity: 0; transform: none; }
+  20% { opacity: 0.35; transform: translateX(1.2%); }
+  22% { opacity: 0; transform: none; }
+  64% { opacity: 0.3; transform: translateX(-1.5%); }
+  65% { opacity: 0.2; transform: translateX(0.8%); }
+  67% { opacity: 0; transform: none; }
+}
+
+/* a soft bright band that rolls down the screen, like an old TV */
+.no-signal__roll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -20%;
+  height: 18%;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.09) 50%, transparent);
+  animation: ns-roll 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes ns-roll {
+  to { transform: translateY(700%); }
+}
+
+/* clicking makes the whole picture glitch harder for a moment */
+.no-signal__screen.is-hit .no-signal__glitch--a { animation-duration: 0.6s; }
+.no-signal__screen.is-hit .no-signal__glitch--b { animation-duration: 0.8s; }
 .no-signal__bars {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));

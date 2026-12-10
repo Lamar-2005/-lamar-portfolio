@@ -1,20 +1,43 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { playStaticBurst, startNoSignalHum } from '../../lib/sound';
+import FilmHoles from '../../components/FilmHoles/FilmHoles';
 import './NotFound.css';
 
 const TOP_BARS = ['#efe6d6', '#e9c77b', '#f2a7a0', '#b0121b', '#6e0f16', '#8a7a72', '#2a2324'];
 const MID_BARS = ['#2a2324', '#1c1415', '#6e0f16', '#1c1415', '#f2a7a0', '#1c1415', '#efe6d6'];
 const LOW_BARS = ['#3a070b', '#efe6d6', '#5c0b10', '#141011', '#0b0809', '#2a2324', '#141011'];
 
+function TestPattern({ className }) {
+  return (
+    <div className={className} aria-hidden="true">
+      <div className="no-signal__bars no-signal__bars--top">
+        {TOP_BARS.map((c) => <span key={c} style={{ background: c }} />)}
+      </div>
+      <div className="no-signal__bars no-signal__bars--mid">
+        {MID_BARS.map((c, i) => <span key={i} style={{ background: c }} />)}
+      </div>
+      <div className="no-signal__bars no-signal__bars--low">
+        {LOW_BARS.map((c, i) => <span key={i} style={{ background: c }} />)}
+      </div>
+    </div>
+  );
+}
+
 export default function NotFound() {
   const screenRef = useRef(null);
   const [burst, setBurst] = useState(0);
+  const [hit, setHit] = useState(false);
   const [dots, setDots] = useState('');
 
   useEffect(() => {
     document.title = 'No signal · Lamar';
     const iv = setInterval(() => setDots((d) => (d.length >= 3 ? '' : `${d}.`)), 450);
-    return () => clearInterval(iv);
+    const stopHum = startNoSignalHum();
+    return () => {
+      clearInterval(iv);
+      stopHum();
+    };
   }, []);
 
   // The 404 splits into red and cream the faster the mouse moves.
@@ -28,26 +51,26 @@ export default function NotFound() {
 
   return (
     <div className="no-signal">
-      <div className="no-signal__holes no-signal__holes--top" aria-hidden="true" />
-      <div className="no-signal__holes no-signal__holes--bottom" aria-hidden="true" />
+      <FilmHoles />
 
       <main
         ref={screenRef}
-        className="no-signal__screen"
+        className={`no-signal__screen ${hit ? 'is-hit' : ''}`}
         onMouseMove={onMove}
-        onClick={(e) => !e.target.closest('a') && setBurst((b) => b + 1)}
+        onClick={(e) => {
+          if (e.target.closest('a')) return;
+          setBurst((b) => b + 1);
+          setHit(true);
+          setTimeout(() => setHit(false), 900);
+          playStaticBurst();
+        }}
       >
-        <div className="no-signal__pattern" aria-hidden="true">
-          <div className="no-signal__bars no-signal__bars--top">
-            {TOP_BARS.map((c) => <span key={c} style={{ background: c }} />)}
-          </div>
-          <div className="no-signal__bars no-signal__bars--mid">
-            {MID_BARS.map((c, i) => <span key={i} style={{ background: c }} />)}
-          </div>
-          <div className="no-signal__bars no-signal__bars--low">
-            {LOW_BARS.map((c, i) => <span key={i} style={{ background: c }} />)}
-          </div>
-        </div>
+        <TestPattern className="no-signal__pattern" />
+        {/* glitch: two torn slices of the pattern that jump sideways, plus a colour-split copy */}
+        <TestPattern className="no-signal__pattern no-signal__glitch no-signal__glitch--a" />
+        <TestPattern className="no-signal__pattern no-signal__glitch no-signal__glitch--b" />
+        <TestPattern className="no-signal__pattern no-signal__split" />
+        <div className="no-signal__roll" aria-hidden="true" />
         <div className="no-signal__scan" aria-hidden="true" />
         <div className="no-signal__noise" aria-hidden="true" />
         {burst > 0 && <div key={burst} className="no-signal__burst" aria-hidden="true" />}
