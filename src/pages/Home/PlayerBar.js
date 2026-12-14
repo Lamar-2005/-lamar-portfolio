@@ -9,15 +9,15 @@ function timecode(progress) {
 
 // In the reel layout the bar starts exactly where it is in the Figma frame (y 663.8),
 // then docks onto the bottom sprocket band once you scroll, so it never covers content.
-export default function PlayerBar({ progress, active, onJump, scale = 1, isReel = false }) {
-  const docked = progress > 0.015;
+export default function PlayerBar({ progress, active, onJump, scale = 1, isReel = false, chapters = CHAPTERS, label = 'Home chapters', alwaysDocked = false }) {
+  const docked = alwaysDocked || progress > 0.015;
   const top = docked ? (832 - 81.77 - 4) * scale : 663.8 * scale;
   const style = isReel
     ? { top, bottom: 'auto', transform: `translateX(-50%) scale(${docked ? scale * 0.86 : scale})` }
     : undefined;
 
   return (
-    <nav className="player" aria-label="Home chapters" style={style}>
+    <nav className="player" aria-label={label} style={style}>
       <div className="player__row">
         <span className="player__time">
           <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true">
@@ -25,7 +25,7 @@ export default function PlayerBar({ progress, active, onJump, scale = 1, isReel 
           </svg>
           <span>{timecode(progress)}</span>
         </span>
-        {CHAPTERS.map((c) => (
+        {chapters.map((c) => (
           <button
             key={c.id}
             type="button"

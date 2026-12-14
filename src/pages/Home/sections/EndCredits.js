@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SplitFlap from '../../../components/fx/SplitFlap';
 import { CREDITS, SOCIALS } from '../data';
 
 // Sprocket holes along the curling film tail (positions from the Figma vector group).
@@ -56,7 +57,7 @@ export default function EndCredits({ text }) {
       <FilmTail />
       <Canister />
       <div className="credits__content">
-        <h2 id="credits-title" className="credits__title" data-reveal>{text.creditsTitle}</h2>
+        <SplitFlap as="h2" id="credits-title" className="credits__title" text={text.creditsTitle} />
         <div className="credits__window" tabIndex={0} aria-label="Credits">
           <div className="credits__roll">
             {rolls.map((r) => (

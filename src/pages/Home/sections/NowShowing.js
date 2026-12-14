@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SplitFlap from '../../../components/fx/SplitFlap';
 import { FEATURED } from '../data';
 
 function Poster({ project, index }) {
@@ -32,7 +33,7 @@ export default function NowShowing({ text }) {
     <section id="now-showing" className="showing" aria-labelledby="showing-title">
       <header className="showing__head">
         <div>
-          <h2 id="showing-title" className="showing__title" data-reveal>{text.showingTitle}</h2>
+          <SplitFlap as="h2" id="showing-title" className="showing__title" text={text.showingTitle} />
           <p className="showing__lead" data-reveal>{text.showingLead}</p>
         </div>
         <Link to="/projects" className="showing__all">

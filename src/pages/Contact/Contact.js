@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import SplitFlap from '../../components/fx/SplitFlap';
+import Decrypt from '../../components/fx/Decrypt';
 import { Link } from 'react-router-dom';
 import { sendMessage } from '../../lib/messages';
 import FilmHoles from '../../components/FilmHoles/FilmHoles';
@@ -83,15 +85,15 @@ export default function Contact() {
     <div className="contact">
       <FilmHoles />
 
-      <div className="contact__strip">
+      <div className="contact__strip weave">
         {/* LEFT: who + where */}
         <section className="contact__info" aria-labelledby="contact-title">
           <div className="contact__intro">
             <div className="marquee" aria-hidden="true">
               {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ '--i': i }} />)}
             </div>
-            <span className="contact__eyebrow">BOX OFFICE · NOW OPEN</span>
-            <h1 id="contact-title" className="contact__title">Book a<br />screening</h1>
+            <Decrypt className="contact__eyebrow" text="BOX OFFICE · NOW OPEN" />
+            <SplitFlap as="h1" id="contact-title" className="contact__title" text={"Book a\nscreening"} />
             <p className="contact__lead">
               A website, a brand, a shoot or an event? Tell me what you have in mind and I&apos;ll get back to you.
             </p>

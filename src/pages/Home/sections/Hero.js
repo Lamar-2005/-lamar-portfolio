@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import Decrypt from '../../../components/fx/Decrypt';
 import { ReactComponent as PortfolioScript } from '../portfolio-script.svg';
 
 /**
@@ -35,7 +36,7 @@ export default function Hero({ text }) {
 
         {/* on-screen display, like a TV channel banner */}
         <div className="hero__osd" aria-hidden="true">
-          <span className="hero__osd-ch">CH 01 · LAMAR</span>
+          <Decrypt className="hero__osd-ch" text="CH 01 · LAMAR" />
           <span className="hero__osd-rec"><i />PLAY</span>
         </div>
         <div className="hero__osd hero__osd--bottom" aria-hidden="true">

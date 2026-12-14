@@ -1,14 +1,50 @@
-/* Countdown leader between pages: 3 · 2 · 1, then it slides off to the left. */
+/* Countdown leader between pages: 3 · 2 · 1, then the last frame burns through. */
 .leader {
   position: fixed;
   inset: 0;
   z-index: 90;
   overflow: hidden;
   background: var(--ink);
-  transition: transform 600ms var(--ease-in-out);
 }
-.leader.is-out {
-  transform: translateX(-102%);
+/* changeover: the leader is gone, only the lamp flare is left over the new page */
+.leader.is-out { background: transparent; }
+.leader.is-out > :not(.leader__flare) { visibility: hidden; }
+
+/* cue mark: a round, slightly rough "cigarette burn" that blinks for a few frames */
+.leader__cue {
+  position: absolute;
+  z-index: 3;
+  top: 9vh;
+  right: calc(var(--hole-h) + var(--hole-inset) * 2 + 7vw);
+  width: clamp(34px, 5.2vh, 56px);
+  aspect-ratio: 1;
+  border-radius: 50% 47% 52% 49%;
+  background: radial-gradient(circle at 46% 44%, #fff 0 38%, #f4ead8 52%, rgba(244, 234, 216, 0.6) 64%, transparent 72%);
+  box-shadow: 0 0 18px 4px rgba(255, 244, 220, 0.35);
+  opacity: 0;
+  animation: cue-blink 220ms steps(1) 40ms;
+}
+@keyframes cue-blink {
+  0%, 100% { opacity: 1; }
+}
+
+/* the lamp flares white, then the new page flickers in over a few frames */
+.leader__flare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 48%, #fffaf0 0%, #f6e7c8 45%, rgba(230, 200, 150, 0.85) 75%, rgba(120, 80, 40, 0.7) 100%);
+  animation: flare 520ms linear forwards;
+}
+@keyframes flare {
+  0% { opacity: 1; }
+  18% { opacity: 1; }
+  26% { opacity: 0.35; }
+  34% { opacity: 0.8; }
+  46% { opacity: 0.15; }
+  56% { opacity: 0.45; }
+  70% { opacity: 0.05; }
+  80% { opacity: 0.18; }
+  100% { opacity: 0; }
 }
 
 /* sprocket holes rolling down both sides */

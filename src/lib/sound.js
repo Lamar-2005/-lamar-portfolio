@@ -142,6 +142,95 @@ export function startNoSignalHum() {
   };
 }
 
+let lastKey = 0;
+
+/** One typewriter key strike. Throttled so fast typing sounds like typing, not a buzz. */
+export function playTypeKey() {
+  if (!ready()) return;
+  const now = performance.now();
+  if (now - lastKey < 55) return;
+  lastKey = now;
+  const pitch = 0.85 + Math.random() * 0.3;
+  noise({ duration: 0.035, volume: 0.16, freq: 3800 * pitch, q: 1.6 });
+  blip({ freq: 320 * pitch, duration: 0.03, volume: 0.07, type: 'triangle' });
+}
+
+/** The little bell at the end of a typed line. */
+export function playTypeBell() {
+  if (!ready()) return;
+  blip({ freq: 2093, duration: 0.6, volume: 0.07, type: 'sine' });
+  blip({ freq: 4186, duration: 0.35, volume: 0.02, type: 'sine', at: 0.005 });
+}
+
+/** The projector's clack on each number of the countdown leader. */
+export function playLeaderTick() {
+  if (!ready()) return;
+  noise({ duration: 0.05, volume: 0.2, freq: 1400, q: 2 });
+  blip({ freq: 140, duration: 0.06, volume: 0.12, type: 'square' });
+}
+
+/** The classic 1 kHz leader beep. */
+export function playLeaderBeep() {
+  if (!ready()) return;
+  const start = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  osc.type = 'sine';
+  osc.frequency.value = 1000;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, start);
+  g.gain.linearRampToValueAtTime(0.12, start + 0.01);
+  g.gain.setValueAtTime(0.12, start + 0.16);
+  g.gain.linearRampToValueAtTime(0, start + 0.19);
+  osc.connect(g).connect(master);
+  osc.start(start);
+  osc.stop(start + 0.22);
+}
+
+/** A projector running: a soft rhythmic whirr. Returns a stop function. */
+export function startProjector() {
+  if (!ready()) return () => {};
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, ctx.currentTime);
+  g.gain.linearRampToValueAtTime(0.08, ctx.currentTime + 0.15);
+  g.connect(master);
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer;
+  src.loop = true;
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = 700;
+  bp.Q.value = 0.8;
+  // the shutter: the whirr pulses 24 times a second, like film frames
+  const flutter = ctx.createGain();
+  flutter.gain.value = 0.6;
+  const lfo = ctx.createOscillator();
+  lfo.frequency.value = 24;
+  const depth = ctx.createGain();
+  depth.gain.value = 0.4;
+  lfo.connect(depth).connect(flutter.gain);
+  src.connect(bp).connect(flutter).connect(g);
+  src.start();
+  lfo.start();
+  return () => {
+    const t = ctx.currentTime;
+    g.gain.cancelScheduledValues(t);
+    g.gain.setValueAtTime(g.gain.value, t);
+    g.gain.linearRampToValueAtTime(0, t + 0.25);
+    setTimeout(() => {
+      src.stop();
+      lfo.stop();
+    }, 300);
+  };
+}
+
+/** Reel changeover: the shutter clunks and the second projector's lamp strikes. */
+export function playChangeover() {
+  if (!ready()) return;
+  blip({ freq: 110, duration: 0.12, volume: 0.16, type: 'square' });
+  noise({ duration: 0.06, volume: 0.18, freq: 900, q: 1.2 });
+  noise({ duration: 0.45, volume: 0.07, freq: 3200, q: 0.5, at: 0.05 });
+}
+
 export function isSoundOn() {
   return enabled;
 }

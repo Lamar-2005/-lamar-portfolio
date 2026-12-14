@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import SplitFlap from '../../components/fx/SplitFlap';
+import Decrypt from '../../components/fx/Decrypt';
 import { Link } from 'react-router-dom';
 import useFaqs from '../../lib/useFaqs';
+import { playTypeBell, playTypeKey } from '../../lib/sound';
 import { FAQS, TOPICS } from './faqData';
 import FilmHoles from '../../components/FilmHoles/FilmHoles';
 import './FAQ.css';
@@ -17,11 +20,15 @@ function useTypewriter(text, active) {
       return undefined;
     }
     setCount(0);
+    let n = 0;
     const iv = setInterval(() => {
-      setCount((n) => {
-        if (n + 3 >= text.length) clearInterval(iv);
-        return Math.min(text.length, n + 3);
-      });
+      n = Math.min(text.length, n + 3);
+      setCount(n);
+      if (text[n - 1] !== ' ') playTypeKey();
+      if (n >= text.length) {
+        clearInterval(iv);
+        playTypeBell();
+      }
     }, 16);
     return () => clearInterval(iv);
   }, [text, active]);
@@ -98,109 +105,97 @@ export default function FAQ() {
   const pickTopic = (id) => {
     setTopic(id);
     setOpen(-1);
-    sheetRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    const top = sheetRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) window.scrollBy({ top: top - 90, behavior: 'smooth' });
   };
 
   return (
     <div className="faq">
       <FilmHoles />
 
-      <div className="faq__strip">
-        {/* LEFT */}
-        <section className="faq__side" aria-labelledby="faq-title">
-          <div className="faq__intro">
-            <span className="faq__eyebrow">AFTER THE SCREENING</span>
-            <h1 id="faq-title" className="faq__title">Q&amp;A</h1>
+      <div className="faq__set weave">
+        {/* the title sits on the desk, the script lies on top of it */}
+        <header className="faq__titleblock">
+          <div className="faq__titlewrap">
+            <Decrypt className="faq__eyebrow" text="AFTER THE SCREENING" />
+            <SplitFlap as="h1" id="faq-title" className="faq__title" text="Q&A" />
             <p className="faq__lead">
-              The questions I get asked most, written up as a screenplay. Click a scene to play it.
+              The questions I get asked most, written up as a screenplay. Pick a tab, or play a scene.
             </p>
           </div>
+        </header>
 
-          <div className="faq__tools">
-            <label className="faq__search">
-              <span className="faq__search-label">SEARCH THE SCRIPT</span>
-              <span className="faq__search-line">
-                <input
-                  type="search"
-                  placeholder="type a word, like price"
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setOpen(-1);
-                  }}
-                />
-                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                  <circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="2" />
-                  <path d="M12 12 L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-              </span>
-            </label>
+        <article className="script" ref={sheetRef} aria-labelledby="faq-title">
+          <span className="script__brad script__brad--1" aria-hidden="true" />
+          <span className="script__brad script__brad--2" aria-hidden="true" />
+          <span className="script__brad script__brad--3" aria-hidden="true" />
 
-            <div className="callsheet" role="group" aria-label="Filter scenes by topic">
-              <span className="callsheet__head">
-                <span>CALL SHEET</span>
-                <span>SCENES</span>
-              </span>
+          {/* coloured revision tabs sticking out of the script's edge */}
+          <div className="script__tabs">
+            <div className="tabs" role="group" aria-label="Filter scenes by topic">
               {TOPICS.map((t, i) => {
                 const count = t.id === 'all' ? numbered.length : numbered.filter((f) => f.topic === t.id).length;
                 return (
                   <button
                     key={t.id}
                     type="button"
-                    className="callsheet__row"
+                    className={`tab tab--${i + 1}`}
                     aria-pressed={topic === t.id}
                     onClick={() => pickTopic(t.id)}
                   >
-                    <span className="callsheet__num">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="callsheet__label">{t.label}</span>
-                    <span className="callsheet__dots" aria-hidden="true" />
-                    <span className="callsheet__count">{String(count).padStart(2, '0')}</span>
+                    <span className="tab__label">{t.label}</span>
+                    <span className="tab__count">{String(count).padStart(2, '0')}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="faq__more">
-            <span className="faq__more-title">Still have a question?</span>
-            <Link to="/contact" className="faq__cta">Book a screening</Link>
+          <div className="script__header">
+            <span>“Q&amp;A” · written by Lamar · {topicLabel}</span>
+            <span>{TOPICS.findIndex((t) => t.id === topic) + 1}.</span>
           </div>
-        </section>
 
-        {/* RIGHT: the script on a desk */}
-        <section className="faq__desk" aria-label="Questions and answers">
-          <div className="script">
-            <span className="script__brad script__brad--1" aria-hidden="true" />
-            <span className="script__brad script__brad--2" aria-hidden="true" />
-            <span className="script__brad script__brad--3" aria-hidden="true" />
-            <div className="script__header">
-              <span>“Q&amp;A” · written by Lamar · {topicLabel}</span>
-              <span>{TOPICS.findIndex((t) => t.id === topic) + 1}.</span>
-            </div>
-            <div className="script__sheet" ref={sheetRef}>
-              <p className="script__direction">FADE IN:</p>
-              {shown.map((f) => (
-                <Scene
-                  key={f.number}
-                  faq={f}
-                  number={f.number}
-                  query={q}
-                  open={open === f.number}
-                  onToggle={() => setOpen((o) => (o === f.number ? -1 : f.number))}
-                />
-              ))}
-              {shown.length === 0 && (
-                <p className="script__empty">
-                  (No scene matches “{q}”. Try another word, or <Link to="/contact">ask me directly</Link>.)
-                </p>
-              )}
-              <p className="script__direction script__direction--right">
-                CUT TO: <Link to="/contact">CONTACT PAGE.</Link>
+          <label className="script__search">
+            <span>SEARCH THE SCRIPT:</span>
+            <input
+              type="search"
+              placeholder="type a word, like price"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setOpen(-1);
+              }}
+            />
+          </label>
+
+          <div className="script__sheet">
+            <p className="script__direction">FADE IN:</p>
+            {shown.map((f) => (
+              <Scene
+                key={f.number}
+                faq={f}
+                number={f.number}
+                query={q}
+                open={open === f.number}
+                onToggle={() => setOpen((o) => (o === f.number ? -1 : f.number))}
+              />
+            ))}
+            {shown.length === 0 && (
+              <p className="script__empty">
+                (No scene matches “{q}”. Try another word, or <Link to="/contact">ask me directly</Link>.)
               </p>
-              <p className="script__direction script__direction--center">FADE OUT.</p>
-            </div>
+            )}
+            <p className="script__direction script__direction--center">FADE OUT.</p>
+
+            <footer className="script__end">
+              <p className="script__note">Still have a question?</p>
+              <Link to="/contact" className="stamp">
+                <span>Book a screening</span>
+              </Link>
+            </footer>
           </div>
-        </section>
+        </article>
       </div>
     </div>
   );

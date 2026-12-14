@@ -25,7 +25,7 @@ export default function Home({ ready = true }) {
     <div className={`home ${isReel ? 'home--reel' : 'home--stack'} ${ready ? 'is-ready' : ''}`}>
       <div className="home__scroller" ref={scrollerRef} tabIndex={-1}>
         <div className="home__stage" style={stageStyle}>
-          <main className="home__frame" style={frameStyle}>
+          <main className="home__frame weave" style={frameStyle}>
             <div className="home__holes home__holes--top" aria-hidden="true" />
             <div className="home__holes home__holes--bottom" aria-hidden="true" />
             <Hero text={text} />

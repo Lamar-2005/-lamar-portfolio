@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import Halftone from '../../../components/fx/Halftone';
 import { PORTRAIT, STILLS } from '../data';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -72,7 +73,7 @@ export default function Lamar() {
       <div className="lamar__band">
         {STILLS.map((s, i) => (
           <figure key={s.src} className={`lamar__still lamar__still--${i + 1}`} style={{ '--i': i }}>
-            <img src={s.src} alt={s.alt} loading="lazy" />
+            <Halftone src={s.src} alt={s.alt} className="lamar__ht" cell={5} />
           </figure>
         ))}
       </div>

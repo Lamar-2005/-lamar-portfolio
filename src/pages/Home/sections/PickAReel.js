@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import SplitFlap from '../../../components/fx/SplitFlap';
 import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../data';
 import { playChannelSwitch } from '../../../lib/sound';
@@ -98,9 +99,7 @@ export default function PickAReel({ text }) {
 
   return (
     <section id="channels" className="reel-panel" aria-labelledby="reel-title">
-      <h2 id="reel-title" className="reel-panel__title" data-reveal>
-        {text.reelTitle}
-      </h2>
+      <SplitFlap as="h2" id="reel-title" className="reel-panel__title" text={text.reelTitle} />
       <Tv channel={channel} onTune={() => setIndex(null)} onStep={step} />
       <p className="reel-panel__hint">{text.reelHint}</p>
       <ol className="guide" aria-label="Channels">

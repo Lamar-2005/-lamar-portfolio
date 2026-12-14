@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { playChangeover, playLeaderBeep, playLeaderTick, startProjector } from '../../lib/sound';
 import './PageTransition.css';
 
 // What the leader announces for each page.
@@ -25,12 +26,15 @@ const STEP = 400; // ms per number: 3 · 2 · 1
 
 /**
  * A film countdown leader that plays between pages: sprockets roll down the sides,
- * the circle sweeps while it counts 3 · 2 · 1, then the leader slides off to the left.
+ * the circle sweeps while it counts 3 · 2 · 1. On 2 and 1 a round cue mark blinks in the
+ * top-right corner (the real signal a projectionist watches for to change reels), then the
+ * lamp flares white and the new page flickers in.
  */
 export default function PageTransition() {
   const { pathname } = useLocation();
   const first = useRef(true);
   const timers = useRef([]);
+  const stopSound = useRef(() => {});
   const [run, setRun] = useState(null); // { id, title, n, phase }
 
   // useLayoutEffect so the leader covers the screen before the new page paints.
@@ -42,15 +46,30 @@ export default function PageTransition() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     timers.current.forEach(clearTimeout);
+    stopSound.current();
     const id = Date.now();
     const title = titleFor(pathname);
     const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
 
+    // projector whirr under the whole leader, a clack on 3 and 2, the beep on 1
+    stopSound.current = startProjector();
+    playLeaderTick();
     setRun({ id, title, n: 3, phase: 'count' });
-    later(() => setRun((r) => r && r.id === id && { ...r, n: 2 }), STEP);
-    later(() => setRun((r) => r && r.id === id && { ...r, n: 1 }), STEP * 2);
-    later(() => setRun((r) => r && r.id === id && { ...r, phase: 'out' }), STEP * 3);
-    later(() => setRun((r) => (r && r.id === id ? null : r)), STEP * 3 + 650);
+    later(() => {
+      playLeaderTick();
+      setRun((r) => r && r.id === id && { ...r, n: 2 });
+    }, STEP);
+    later(() => {
+      playLeaderBeep();
+      setRun((r) => r && r.id === id && { ...r, n: 1 });
+    }, STEP * 2);
+    later(() => {
+      stopSound.current();
+      stopSound.current = () => {};
+      playChangeover();
+      setRun((r) => r && r.id === id && { ...r, phase: 'out' });
+    }, STEP * 3);
+    later(() => setRun((r) => (r && r.id === id ? null : r)), STEP * 3 + 560);
     window.scrollTo(0, 0);
   }, [pathname]);
 
@@ -58,6 +77,8 @@ export default function PageTransition() {
 
   const skip = () => {
     timers.current.forEach(clearTimeout);
+    stopSound.current();
+    stopSound.current = () => {};
     setRun(null);
   };
 
@@ -84,6 +105,8 @@ export default function PageTransition() {
         </div>
       </div>
 
+      {run.phase === 'count' && run.n <= 2 && <span className="leader__cue" key={`cue-${run.n}`} aria-hidden="true" />}
+      {run.phase === 'out' && <span className="leader__flare" aria-hidden="true" />}
       <button type="button" className="leader__skip" onClick={skip}>Skip</button>
     </div>
   );

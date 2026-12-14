@@ -31,7 +31,7 @@ export const FAQS = [
     question: 'Can you design in Arabic too?',
     direction: 'switches languages mid-sentence',
     answer:
-      'Yes. I’m fluent in Arabic and English, and I design right-to-left layouts properly, not just flipped. The Cairo Governorate Portal case study has screens in both.',
+      'Yes. I’m fluent in Arabic and English, and I design right-to-left layouts properly, not just flipped.',
   },
   {
     topic: 'process',
