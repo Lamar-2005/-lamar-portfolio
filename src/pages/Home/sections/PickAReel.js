@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import SplitFlap from '../../../components/fx/SplitFlap';
 import { Link } from 'react-router-dom';
-import { CATEGORIES } from '../data';
+import { useLiveCategories } from '../useLiveHome';
 import { playChannelSwitch } from '../../../lib/sound';
 
 function countLabel(c) {
@@ -82,6 +82,7 @@ function Tv({ channel, onTune, onStep }) {
 }
 
 export default function PickAReel({ text }) {
+  const CATEGORIES = useLiveCategories();
   const [index, setIndex] = useState(null);
   const channel = index === null ? null : CATEGORIES[index];
   const first = useRef(true);

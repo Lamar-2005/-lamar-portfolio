@@ -71,5 +71,5 @@ export const ON_RECORD = [
 export const ENDING = {
   title: 'To be continued.',
   text: 'Open to UX/UI, web and branding projects and collaborations. Tell me what you are making.',
-  email: 'Lamarshehab01@gmail.com',
+  email: 'lamarshehab.business@gmail.com',
 };

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { playClap, playLeaderTick } from '../../lib/sound';
 import './Preloader.css';
 
 const TICKS = ['00:00:00', '00:00:14', '00:00:28', '00:00:42', '00:00:56', '00:01:10', '00:01:24'];
@@ -25,12 +26,21 @@ export default function Preloader({ onDone }) {
     }
     const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
     let value = 0;
+    let lastTick = 0;
     const iv = setInterval(() => {
       value = Math.min(100, value + (value < 70 ? 1 + Math.random() * 3 : 0.6 + Math.random() * 1.6));
       setPct(value);
+      // a soft tick every tenth, like a camera counting the reel up to speed
+      if (Math.floor(value / 10) > lastTick) {
+        lastTick = Math.floor(value / 10);
+        playLeaderTick();
+      }
       if (value >= 100) {
         clearInterval(iv);
-        later(() => setPhase('clap'), 250);
+        later(() => {
+          setPhase('clap');
+          playClap();
+        }, 250);
         later(() => setPhase('action'), 370);
         later(() => setPhase('exit'), 1400);
         later(onDone, 2350);

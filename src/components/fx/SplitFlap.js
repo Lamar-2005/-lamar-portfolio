@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { Fragment, useCallback, useEffect, useRef } from 'react';
 import useInView, { prefersReducedMotion } from './useInView';
 import './fx.css';
 
@@ -67,15 +67,18 @@ export default function SplitFlap({ text, as: Tag = 'span', className = '', flip
       {lines.map((line, li) => (
         <span key={li} className="flap__line" aria-hidden="true">
           {line.split(' ').map((word, wi, words) => (
-            <span key={wi} className="flap__word">
-              {word.split('').map((c, ci) => (
-                <span key={ci} className="flap__cell">
-                  <span className="flap__ghost">{c}</span>
-                  <span className="flap__card" data-c={c}>{c}</span>
-                </span>
-              ))}
+            <Fragment key={wi}>
+              <span className="flap__word">
+                {word.split('').map((c, ci) => (
+                  <span key={ci} className="flap__cell">
+                    <span className="flap__ghost">{c}</span>
+                    <span className="flap__card" data-c={c}>{c}</span>
+                  </span>
+                ))}
+              </span>
+              {/* the space sits outside the word, so long titles can wrap between words */}
               {wi < words.length - 1 ? ' ' : null}
-            </span>
+            </Fragment>
           ))}
         </span>
       ))}

@@ -6,7 +6,7 @@ import { sendMessage } from '../../lib/messages';
 import FilmHoles from '../../components/FilmHoles/FilmHoles';
 import './Contact.css';
 
-const EMAIL = 'Lamarshehab01@gmail.com';
+const EMAIL = 'lamarshehab.business@gmail.com';
 
 const TYPES = [
   { id: 'web', label: 'Website or app', screen: '3', short: 'UX/UI' },
@@ -18,9 +18,8 @@ const TYPES = [
 ];
 
 const SOCIALS = [
-  { stub: 'Be', label: 'Behance', href: 'https://www.behance.net/' },
-  { stub: 'IG', label: 'Instagram', href: 'https://www.instagram.com/' },
-  { stub: 'in', label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  // Behance and Instagram go back in once the real profile links exist
+  { stub: 'in', label: 'LinkedIn', href: 'https://www.linkedin.com/in/lamar-shehab-90a640264' },
 ];
 
 const EMPTY = { name: '', email: '', message: '', type: 'web' };

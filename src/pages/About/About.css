@@ -11,7 +11,7 @@
 }
 
 /* ---------- reveal on enter ---------- */
-.about [data-reveal] { opacity: 0; }
+.about [data-reveal] { opacity: 0; transition: opacity 0.9s var(--ease-out); }
 .about [data-reveal].is-in { opacity: 1; }
 
 /* ---------- reel ---------- */
@@ -100,39 +100,35 @@
 .card--light .card__title { color: var(--oxblood); }
 .card--light .card__slug { color: var(--taupe); }
 
-/* documentary subtitles: white text on a black strip, bottom centre */
-.subs {
+/* the chapter's story: a calm text block under the chapter card */
+.story {
   position: absolute;
-  z-index: 4;
-  left: 50%;
-  bottom: 118px;
-  width: max-content;
-  max-width: 900px;
-  margin: 0;
-  translate: -50% 0;
-  text-align: center;
+  z-index: 3;
+  left: 72px;
+  top: 350px;
+  width: 500px;
+  transition-delay: 0.3s !important;
 }
-.subs span {
-  padding: 6px 14px;
-  background: rgba(0, 0, 0, 0.78);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+.story p {
+  margin: 0 0 12px;
   font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 24px;
-  line-height: 1.7;
-  color: #fff;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--cream-dim);
 }
-.subs__caret {
-  display: inline-block;
-  width: 2px;
-  height: 0.9em;
-  margin-left: 2px;
-  vertical-align: -2px;
-  background: #fff;
-  animation: subs-caret 0.7s steps(1) infinite;
+.story p:first-child {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--cream);
 }
-@keyframes subs-caret { 50% { opacity: 0; } }
+.about [data-reveal].story { transform: translateY(20px); transition: opacity 1s var(--ease-out), transform 1s var(--ease-out); }
+.about [data-reveal].story.is-in { transform: none; }
+.coach .story { top: 580px; width: 560px; }
+.coach .story p,
+.coach .story p:first-child { font-family: var(--font-body); font-weight: 400; font-style: normal; font-size: 19px; color: var(--mocha); }
 
 /* =====================================================================
    OPENING TITLE
@@ -558,8 +554,9 @@
 .about--stack .open__title { font-size: 25vw; }
 .about--stack .open__sub { font-size: 24px; }
 .about--stack .open__hint { display: none; }
-.about--stack .subs { bottom: 28px; max-width: calc(100% - 24px); }
-.about--stack .subs span { font-size: 17px; }
+.about--stack .story { position: relative; left: auto; top: auto; width: auto; margin-top: 20px; }
+.about--stack .story p { font-size: 17px; }
+.about--stack .story p:first-child { font-size: 24px; }
 .about--stack .carpet { min-height: 120vw; }
 .about--stack .carpet__photo { position: absolute; inset: 0; width: auto; right: 0; }
 .about--stack .carpet::after { background: linear-gradient(180deg, #1a0507 0%, rgba(26, 5, 7, 0.5) 35%, transparent 55%), linear-gradient(0deg, rgba(26, 5, 7, 0.85), transparent 30%); }

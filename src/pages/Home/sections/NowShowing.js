@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import SplitFlap from '../../../components/fx/SplitFlap';
-import { FEATURED } from '../data';
+import { useFeatured } from '../useLiveHome';
 
 function Poster({ project, index }) {
   return (
@@ -29,6 +29,7 @@ function Poster({ project, index }) {
 }
 
 export default function NowShowing({ text }) {
+  const FEATURED = useFeatured();
   return (
     <section id="now-showing" className="showing" aria-labelledby="showing-title">
       <header className="showing__head">

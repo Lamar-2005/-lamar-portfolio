@@ -1,5 +1,10 @@
 /* ===== split-flap headings ===== */
 .flap { display: inline; }
+/* when the effect is the heading itself, keep it a block so its margins and borders work */
+h1.flap,
+h2.flap,
+h3.flap,
+p.flap { display: block; }
 .flap__line { display: block; }
 .flap__word { white-space: nowrap; }
 .flap__cell {

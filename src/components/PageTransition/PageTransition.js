@@ -10,6 +10,7 @@ const TITLES = {
   '/categories': 'Categories',
   '/about': 'About',
   '/cv': 'CV',
+  '/cinema': 'The cinema',
   '/contact': 'Contact',
   '/faq': 'FAQ',
   '/thank-you': 'Thank you',
@@ -34,16 +35,22 @@ export default function PageTransition() {
   const { pathname } = useLocation();
   const first = useRef(true);
   const timers = useRef([]);
+  const prevPath = useRef(pathname);
   const stopSound = useRef(() => {});
   const [run, setRun] = useState(null); // { id, title, n, phase }
 
   // useLayoutEffect so the leader covers the screen before the new page paints.
   useLayoutEffect(() => {
+    const from = prevPath.current;
+    prevPath.current = pathname;
     if (first.current) {
       first.current = false;
       return;
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // switching networks inside Categories is just a channel flick (the page does its own static)
+    const section = (p) => p.split('/')[1];
+    if (section(from) === 'categories' && section(pathname) === 'categories') return;
 
     timers.current.forEach(clearTimeout);
     stopSound.current();

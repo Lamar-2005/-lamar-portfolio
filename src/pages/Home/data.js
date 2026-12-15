@@ -10,30 +10,30 @@ export const HOME_TEXT = {
   kitTitle: 'The kit',
   kitLead: 'The software I design, build and edit with.',
   creditsTitle: 'End Credits.',
-  email: 'Lamarshehab01@gmail.com',
+  email: 'lamarshehab.business@gmail.com',
   copyright: '© 2026 Lamar Shehab El Din Hamed. No part of this broadcast may be reproduced.',
 };
 
 // The nine channels (project categories), in the order they appear on the TV guide.
 // `image` is only set where there is real work to show; empty channels play colour bars.
 export const CATEGORIES = [
-  { id: 'ux-research', number: '1', name: 'UX research', short: 'Research', projects: [] },
-  { id: '3d-design', number: '2', name: '3D design', short: '3D', projects: [] },
-  { id: 'ui-ux-design', number: '3', name: 'UX/UI design', short: 'UX/UI', projects: ['Cult landing page', 'AWG athlete app'] },
+  { id: 'ux-research', number: '1', name: 'UX research', short: 'Research', projects: ['IKEA Egypt: The Strategic Pitch', 'Canvas LMS research', 'eBay research', 'Edu Quest game research'] },
+  { id: '3d-design', number: '2', name: '3D design', short: '3D', projects: ['Milestones booth', 'Milestones drone', 'Low-poly car'] },
+  { id: 'ui-ux-design', number: '3', name: 'UX/UI design', short: 'UX/UI', projects: ['Cult', 'Susho', 'Lamar smartwatch OS', 'Halo TV OS'] },
   { id: 'xr-design', number: '4', name: 'XR design', short: 'XR', projects: [] },
-  { id: 'coding', number: '5', name: 'Coding & development', short: 'Code', projects: ['Falcon CPM website', 'Exhibitors Fabric website & app', 'This portfolio'], image: `${IMG}falcon-home.jpg` },
-  { id: 'game-ui-ux', number: '6', name: 'Game UI/UX', short: 'Games', projects: [] },
-  { id: 'branding', number: '7', name: 'Graphic design & branding', short: 'Brand', projects: ['AWG brand identity', 'Lamar personal brand'] },
-  { id: 'photography', number: '8', name: 'Photography', short: 'Photo', projects: ['Two photo series'] },
-  { id: 'events', number: '9', name: 'Event planning', short: 'Events', projects: ['Two TEDx events at EUI', 'Two watch parties'], image: `${IMG}still-1.jpg` },
+  { id: 'coding', number: '5', name: 'Coding & development', short: 'Code', projects: ['Falcon CPM'], image: `${IMG}falcon-home.jpg` },
+  { id: 'game-ui-ux', number: '6', name: 'Game UI/UX', short: 'Games', projects: ['Edu Quest'] },
+  { id: 'branding', number: '7', name: 'Graphic design & branding', short: 'Brand', projects: [] },
+  { id: 'photography', number: '8', name: 'Photography', short: 'Photo', projects: ['Light, people and places'] },
+  { id: 'events', number: '9', name: 'Event planning', short: 'Events', projects: [] },
 ];
 
-// Featured on the Home page "Now showing" strip. Later these come from Supabase (projects table).
+// Featured on the Home page "Now showing" strip, shown until the live list loads from Supabase.
 export const FEATURED = [
   { slug: 'falcon-cpm', title: 'Falcon CPM', kind: 'Website', category: 'Coding & development', year: '2026', image: `${IMG}falcon-projects.jpg` },
-  { slug: 'exhibitors-fabric', title: 'Exhibitors Fabric', kind: 'Website & app', category: 'Coding & development', year: '', poster: 'Fabric' },
-  { slug: 'cult', title: 'Cult', kind: 'Landing page', category: 'UX/UI design', year: '', poster: 'Cult' },
-  { slug: 'awg', title: 'AWG', kind: 'Athlete wellbeing app', category: 'UX/UI · Branding', year: '2027', poster: 'AWG.' },
+  { slug: 'cult', title: 'Cult', kind: 'Website', category: 'UX/UI design', year: '2025', image: `${IMG}projects/cult/cover.jpg` },
+  { slug: 'susho', title: 'Susho', kind: 'Website', category: 'UX/UI design', year: '2025', image: `${IMG}projects/susho/cover.jpg` },
+  { slug: 'lamar-smartwatch-os', title: 'Lamar smartwatch OS', kind: 'App', category: 'UX/UI design', year: '', image: `${IMG}projects/lamar-smartwatch-os/cover.jpg` },
 ];
 
 export const STILLS = [
@@ -65,9 +65,7 @@ export const CREDITS = [
 ];
 
 export const SOCIALS = [
-  { label: 'Instagram', href: 'https://www.instagram.com/' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-  { label: 'Behance', href: 'https://www.behance.net/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lamar-shehab-90a640264' },
 ];
 
 export const CHAPTERS = [

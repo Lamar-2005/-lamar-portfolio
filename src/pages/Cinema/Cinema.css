@@ -1,0 +1,288 @@
+/* The 3D cinema: the room fills the window, the controls sit low like a ticket stub. */
+.cin {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #070405;
+  color: var(--cream);
+  animation: cin-lights 1.6s ease-out both;
+}
+/* the house lights dim as you sit down */
+@keyframes cin-lights { from { filter: brightness(2.2) saturate(0.4); } }
+.cin__stage { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+.cin__stage:active { cursor: grabbing; }
+.cin__stage canvas { display: block; }
+
+.cin__leave {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(11, 9, 9, 0.7);
+  font-family: var(--font-label);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cream);
+  backdrop-filter: blur(6px);
+}
+.cin__leave:hover { background: var(--cherry); }
+
+.cin__hint {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  font-size: 14px;
+  color: var(--cream-dim);
+  animation: cin-fade 1s 1.4s both;
+}
+@keyframes cin-fade { from { opacity: 0; } }
+
+.cin__ticket {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  translate: -50% 0;
+  width: min(560px, calc(100% - 32px));
+  padding: 16px 22px 18px;
+  border-radius: 6px;
+  background: rgba(20, 12, 13, 0.82);
+  box-shadow: 0 0 0 1px rgba(239, 230, 214, 0.12), 0 20px 40px -20px #000;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  animation: cin-up 0.9s var(--ease-out) 0.6s both;
+}
+@keyframes cin-up { from { opacity: 0; translate: -50% 30px; } }
+.cin__ch { margin: 0; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.12em; color: var(--pink); }
+.cin__title {
+  margin: 4px 0 2px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.05;
+  animation: cin-title 0.6s var(--ease-out) both;
+}
+@keyframes cin-title { from { opacity: 0; filter: blur(8px); } }
+.cin__tags { margin: 0 0 12px; font-size: 14px; color: var(--cream-dim); }
+.cin__ctrl { display: flex; justify-content: center; align-items: center; gap: 14px; }
+.cin__ctrl button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(239, 230, 214, 0.3);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 18px;
+  color: var(--cream);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.cin__ctrl button:hover { background: var(--cherry); border-color: var(--cherry); }
+.cin__watch {
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--cream);
+  font-family: var(--font-label);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+.cin__watch:hover { background: var(--pink); }
+
+/* three.js puts its own VR button in; restyle it to match */
+.cin__vr {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  padding: 9px 16px;
+  border: 1px solid rgba(239, 230, 214, 0.4);
+  border-radius: 999px;
+  background: rgba(11, 9, 9, 0.7);
+  font-family: var(--font-label);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cin, .cin__ticket, .cin__title { animation: none; }
+}
+.in-cinema .vf { display: none !important; }
+.cin__watch { white-space: nowrap; }
+@media (max-width: 600px) {
+  .cin__hint { top: 72px; width: 90%; text-align: center; }
+  .cin__watch { padding: 10px 14px; font-size: 12px; }
+  .cin__ctrl { gap: 10px; }
+}
+
+/* ---------- lobby, rooms and films ---------- */
+.cin__fade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s;
+}
+.cin__fade.is-on { opacity: 1; }
+.cin__ticket--lobby { width: min(760px, calc(100% - 32px)); }
+.cin__rooms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.cin__room {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--cream);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.cin__room small {
+  min-width: 18px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 30%, transparent);
+  font-size: 11px;
+}
+.cin__room:hover:not(:disabled),
+.cin__room:focus-visible { background: var(--c); color: var(--ink); }
+.cin__room:disabled { opacity: 0.4; cursor: not-allowed; }
+.cin__title--small { font-size: clamp(22px, 3vw, 30px); }
+.cin__links { display: flex; justify-content: center; gap: 22px; margin-top: 12px; }
+.cin__back {
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--cream-dim);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.cin__back:hover { color: var(--cream); }
+.cin__ctrl button:disabled { opacity: 0.35; cursor: not-allowed; }
+button.cin__watch { border: 0; cursor: pointer; }
+@media (max-width: 600px) {
+  .cin__room { padding: 6px 10px; font-size: 12px; }
+  .cin__ticket--lobby .cin__tags { display: none; }
+}
+.cin__ctrl .cin__watch {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+}
+.cin__ctrl .cin__watch:hover:not(:disabled) { background: var(--pink); border-color: transparent; }
+
+/* ---------- menu (☰) ---------- */
+.cin__menu-btn {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(239, 230, 214, 0.3);
+  border-radius: 50%;
+  background: rgba(11, 9, 9, 0.7);
+  font-size: 18px;
+  color: var(--cream);
+  cursor: pointer;
+}
+.cin__menu-btn:hover { background: var(--cherry); }
+.cin__menu {
+  position: absolute;
+  top: 74px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(20, 12, 13, 0.94);
+  box-shadow: 0 0 0 1px rgba(239, 230, 214, 0.12), 0 20px 40px -20px #000;
+  animation: cin-fade 0.2s both;
+}
+.cin__menu > * {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--cream);
+  cursor: pointer;
+}
+.cin__menu > *:hover,
+.cin__menu > *:focus-visible { background: rgba(239, 230, 214, 0.1); }
+.cin__vr { top: auto; bottom: 26px; right: 24px; }
+
+/* ---------- welcome card ---------- */
+.cin__intro {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(7, 4, 5, 0.72);
+  backdrop-filter: blur(4px);
+}
+.cin__intro-card {
+  width: min(620px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 28px 32px 30px;
+  border-radius: 10px;
+  background: #140c0d;
+  box-shadow: 0 0 0 1px rgba(239, 230, 214, 0.14), 0 40px 80px -30px #000;
+  text-align: left;
+  animation: cin-up2 0.7s var(--ease-out) both;
+}
+@keyframes cin-up2 { from { opacity: 0; transform: translateY(30px); } }
+.cin__intro-title {
+  margin: 2px 0 14px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 44px;
+  color: var(--cream);
+}
+.cin__steps { margin: 0 0 16px; padding-left: 20px; font-size: 16px; line-height: 1.55; color: var(--cream-dim); }
+.cin__steps li { margin-bottom: 6px; }
+.cin__steps b { color: var(--cream); }
+.cin__keys {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: rgba(239, 230, 214, 0.06);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cream-dim);
+}
+.cin__keys p { margin: 0; }
+.cin__keys b { display: inline-block; min-width: 118px; color: var(--pink); font-weight: 600; }
+.cin__start { display: inline-block; padding: 13px 26px; font-size: 15px; }
+.in-cinema .grain { display: none !important; } /* the 3D room has its own grain of light; two layers cost frames */

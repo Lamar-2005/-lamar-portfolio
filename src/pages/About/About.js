@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SplitFlap from '../../components/fx/SplitFlap';
 import Decrypt from '../../components/fx/Decrypt';
 import Halftone from '../../components/fx/Halftone';
-import useInView, { prefersReducedMotion } from '../../components/fx/useInView';
+import { prefersReducedMotion } from '../../components/fx/useInView';
 import useContent from '../../lib/useContent';
 import { useReel, useReelLayout, useReveal } from '../Home/useReel';
 import PlayerBar from '../Home/PlayerBar';
@@ -13,56 +13,22 @@ import './About.css';
 /*
  * About · a short documentary in four chapters.
  * One continuous strip of film like Home: every scene runs edge to edge, separated only
- * by the thin black frame line, with a chapter card, a big picture and the story
- * typed out as subtitles. Pictures drift slower than the film as it pans (parallax).
+ * by the thin black frame line, with a chapter card, a big picture and a few
+ * lines of the story. Pictures drift slower than the film as it pans (parallax).
  */
 const WIDTHS = { open: 1040, carpet: 1560, coach: 1240, screen: 1560, label: 1240, record: 1120, end: 1100 };
 const LINE = 8; // the black frame line between scenes
 const FRAME_W = Object.values(WIDTHS).reduce((a, b) => a + b, 0) + LINE * (Object.keys(WIDTHS).length - 1);
 const SECTION_IDS = ABOUT_CHAPTERS.map((c) => c.id);
 
-/** Documentary subtitles: each line types out, holds, then gives way to the next. */
-function Subtitles({ lines }) {
-  const ref = useRef(null);
-  const seen = useInView(ref, 0.6);
-  const [i, setI] = useState(0);
-  const [n, setN] = useState(0);
-
-  useEffect(() => {
-    if (!seen) return undefined;
-    if (prefersReducedMotion()) {
-      setI(lines.length - 1);
-      setN(lines[lines.length - 1].length);
-      return undefined;
-    }
-    let line = 0;
-    let count = 0;
-    let timer = 0;
-    const tick = () => {
-      count += 1;
-      setI(line);
-      setN(count);
-      if (count < lines[line].length) {
-        timer = setTimeout(tick, 28);
-      } else if (line < lines.length - 1) {
-        timer = setTimeout(() => {
-          line += 1;
-          count = 0;
-          tick();
-        }, 1700);
-      }
-    };
-    timer = setTimeout(tick, 500);
-    return () => clearTimeout(timer);
-  }, [seen, lines]);
-
+/** The chapter's story: a few calm lines under the title, fading in when the chapter arrives. */
+function Story({ lines }) {
   return (
-    <p ref={ref} className="subs" aria-label={lines.join(' ')}>
-      <span aria-hidden="true">
-        {seen ? lines[i].slice(0, n) : ' '}
-        {seen && n < lines[i].length && <i className="subs__caret" />}
-      </span>
-    </p>
+    <div className="story" data-reveal>
+      {lines.map((l) => (
+        <p key={l}>{l}</p>
+      ))}
+    </div>
   );
 }
 
@@ -105,7 +71,7 @@ function Carpet({ ch }) {
         <Halftone src={ch.photo.src} alt={ch.photo.alt} cell={7} light paper="#1a0507" ink="#efe6d6" lens={130} loading="eager" />
       </div>
       <ChapterCard ch={ch} />
-      <Subtitles lines={ch.subtitles} />
+      <Story lines={ch.subtitles} />
     </section>
   );
 }
@@ -137,7 +103,7 @@ function Coach({ ch }) {
         </g>
       </svg>
       <p className="coach__line">{ch.line}</p>
-      <Subtitles lines={ch.subtitles} />
+      <Story lines={ch.subtitles} />
     </section>
   );
 }
@@ -155,7 +121,7 @@ function Screen({ ch }) {
         </div>
         <figcaption>{ch.caption}</figcaption>
       </figure>
-      <Subtitles lines={ch.subtitles} />
+      <Story lines={ch.subtitles} />
     </section>
   );
 }
@@ -176,7 +142,7 @@ function Label({ ch }) {
           ))}
         </div>
       </div>
-      <Subtitles lines={ch.subtitles} />
+      <Story lines={ch.subtitles} />
     </section>
   );
 }

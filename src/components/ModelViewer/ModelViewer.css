@@ -1,0 +1,42 @@
+/* A model on a round plinth of light, so it reads as an object on a turntable. */
+.mv {
+  position: relative;
+  width: 760px;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 45% 22% at 50% 78%, rgba(239, 230, 214, 0.12), transparent 70%),
+    radial-gradient(ellipse 70% 70% at 50% 45%, #2a1416, #0b0909 75%);
+  box-shadow: 0 0 0 1px rgba(239, 230, 214, 0.1);
+  overflow: hidden;
+}
+.mv__stage { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+.mv__stage:active { cursor: grabbing; }
+.mv__stage canvas { display: block; }
+.mv__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.mv.is-loading .mv__poster { animation: mv-wait 1.4s ease-in-out infinite alternate; }
+@keyframes mv-wait { to { opacity: 0.6; } }
+.mv__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 9, 9, 0.6);
+  font-size: 13px;
+  color: var(--cream-dim);
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .mv { width: 100%; }
+}

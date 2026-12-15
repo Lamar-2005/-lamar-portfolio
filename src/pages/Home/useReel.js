@@ -23,7 +23,9 @@ export function useReelLayout() {
  * turns the mouse wheel into smooth horizontal scrolling, supports drag and arrow keys,
  * and reports progress plus the section currently on screen.
  */
-export function useReel(isReel, sectionIds) {
+export function useReel(isReel, sectionIds, ready = true) {
+  // `ready`: pages that show a loading screen first pass false until the reel is on the page,
+  // so the wheel, drag and keys get attached to the real strip.
   const scrollerRef = useRef(null);
   const target = useRef(0);
   const raf = useRef(0);
@@ -138,7 +140,7 @@ export function useReel(isReel, sectionIds) {
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('keydown', onKey);
     };
-  }, [isReel]);
+  }, [isReel, ready]);
 
   // Progress + active section.
   useEffect(() => {
@@ -160,7 +162,7 @@ export function useReel(isReel, sectionIds) {
       el.removeEventListener('scroll', onScroll);
       window.removeEventListener('scroll', onScroll);
     };
-  }, [measure, scale]);
+  }, [measure, scale, ready]);
 
   const goTo = useCallback(
     (id) => {

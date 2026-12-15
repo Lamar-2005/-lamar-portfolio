@@ -231,6 +231,14 @@ export function playChangeover() {
   noise({ duration: 0.45, volume: 0.07, freq: 3200, q: 0.5, at: 0.05 });
 }
 
+/** A slide projector advancing: a mechanical clack and a short whirr. */
+export function playSlideClick() {
+  if (!ready()) return;
+  noise({ duration: 0.04, volume: 0.22, freq: 1600, q: 2.5 });
+  blip({ freq: 90, duration: 0.08, volume: 0.14, type: 'square' });
+  noise({ duration: 0.18, volume: 0.05, freq: 700, q: 0.8, at: 0.05 });
+}
+
 export function isSoundOn() {
   return enabled;
 }
@@ -244,4 +252,68 @@ export function setSoundOn(on) {
   }
   if (master) master.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.05);
   listeners.forEach((fn) => fn());
+}
+
+/** The clapperboard snapping shut: a sharp wooden crack with a low knock under it. */
+export function playClap() {
+  if (!ready()) return;
+  noise({ duration: 0.05, volume: 0.32, freq: 3200, q: 0.6 });
+  noise({ duration: 0.09, volume: 0.18, freq: 1200, q: 1.4, at: 0.004 });
+  blip({ freq: 140, duration: 0.08, volume: 0.18, type: 'sine' });
+}
+
+/** Heavy velvet curtains drawing apart: a long soft swish that rises and falls. */
+export function playCurtain(duration = 2.2) {
+  if (!ready()) return;
+  const start = ctx.currentTime;
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer;
+  src.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(400, start);
+  filter.frequency.linearRampToValueAtTime(1400, start + duration * 0.4);
+  filter.frequency.linearRampToValueAtTime(500, start + duration);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0, start);
+  gain.gain.linearRampToValueAtTime(0.22, start + duration * 0.3);
+  gain.gain.linearRampToValueAtTime(0, start + duration);
+  src.connect(filter).connect(gain).connect(master);
+  src.start(start);
+  src.stop(start + duration + 0.1);
+  // the rings sliding along the rail
+  for (let i = 0; i < 6; i += 1) blip({ freq: 2600 + Math.random() * 900, duration: 0.03, volume: 0.025, type: 'triangle', at: 0.2 + i * 0.22 });
+}
+
+/** A padded cinema door: the push bar clacks, the hinge sighs, the door thuds shut behind you. */
+export function playDoor() {
+  if (!ready()) return;
+  blip({ freq: 900, duration: 0.03, volume: 0.12, type: 'square' });
+  noise({ duration: 0.5, volume: 0.08, freq: 500, q: 2, at: 0.05 });
+  blip({ freq: 110, duration: 0.18, volume: 0.2, type: 'sine', at: 0.9 });
+  noise({ duration: 0.12, volume: 0.1, freq: 300, q: 1, at: 0.9 });
+}
+
+/** The lobby's room tone: a low, warm murmur, very quiet. Returns a stop function. */
+export function startLobbyHum() {
+  if (!ready()) return () => {};
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, ctx.currentTime);
+  g.gain.linearRampToValueAtTime(0.05, ctx.currentTime + 1.2);
+  g.connect(master);
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer;
+  src.loop = true;
+  const lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 320;
+  src.connect(lp).connect(g);
+  src.start();
+  return () => {
+    const t = ctx.currentTime;
+    g.gain.cancelScheduledValues(t);
+    g.gain.setValueAtTime(g.gain.value, t);
+    g.gain.linearRampToValueAtTime(0, t + 0.4);
+    setTimeout(() => src.stop(), 450);
+  };
 }
