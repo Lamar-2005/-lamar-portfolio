@@ -68,3 +68,17 @@ body :is(.hero__cta, .showing__all, .credits__cta, .ap-btn, .pj-btn, .cat-btn, .
 body :is(.hero__cta, .showing__all, .credits__cta, .ap-btn, .pj-btn, .cat-btn, .contact__btn, .stub__send, .cv__download, .no-signal__btn, .ab-btn):active {
   transform: translateY(0) scale(0.97);
 }
+
+/* Type hierarchy: Bodoni Black Italic is kept for page titles, pull quotes and big numbers.
+   Section headings stand upright, and card titles are upright and lighter, so the levels read clearly. */
+body :is(.fr__title, .ab-story__title, .ticket-form__title, .roll__heading) {
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+body :is(.cshow__title, .netcard__top b, .show__info h3, .pjnext b, .upnext b, .ab-index b, .pilot b, .ab-screen__cap b) {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}

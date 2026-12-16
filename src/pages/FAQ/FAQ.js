@@ -71,7 +71,7 @@ function Scene({ faq, number, open, onToggle, query }) {
       <div id={id} className="scene__body" role="region" aria-label={`Lamar: ${faq.answer}`} aria-hidden={!open}>
         <div className="scene__reply">
           <p className="scene__cue">LAMAR</p>
-          <p className="scene__paren">({faq.direction})</p>
+          {faq.direction && <p className="scene__paren">({faq.direction})</p>}
           <p className="scene__line" aria-hidden="true">
             {faq.answer.slice(0, typed)}
             {typing && <span className="scene__caret" />}

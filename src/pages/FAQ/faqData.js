@@ -9,27 +9,27 @@ export const TOPICS = [
 export const FAQS = [
   {
     topic: 'work',
-    asker: 'AUDIENCE MEMBER, FRONT ROW',
+    asker: 'YOU',
     time: 'NIGHT',
     question: 'So what do you actually do?',
-    direction: 'counting on her fingers',
+    direction: '',
     answer:
       'UX research and UX/UI design, websites I design and code, branding, 3D, photography, and XR (coming soon). Eight channels, one person.',
   },
   {
     topic: 'work',
-    asker: 'A SMALL BUSINESS OWNER',
+    asker: 'YOU',
     time: 'NIGHT',
     question: 'Will I be working with a whole team?',
-    direction: 'smiles',
+    direction: '',
     answer: 'Just me. You work with me directly, from the first call to the final file.',
   },
   {
     topic: 'work',
-    asker: 'SOMEONE IN THE BACK',
+    asker: 'YOU',
     time: 'NIGHT',
     question: 'Can you design in Arabic too?',
-    direction: 'switches languages mid-sentence',
+    direction: '',
     answer:
       'Yes. I’m fluent in Arabic and English, and I design right-to-left layouts properly, not just flipped.',
   },
@@ -55,21 +55,21 @@ export const FAQS = [
     asker: 'A FUTURE CLIENT',
     time: 'LATER',
     question: 'What do you need from me to start?',
-    direction: 'hands over a short list',
+    direction: '',
     answer:
       'What the project is, who it’s for, a few examples you like, and your deadline. If you already have a logo, photos or text, even better.',
   },
   {
     topic: 'time',
-    asker: 'THE SAME FUTURE CLIENT',
+    asker: 'A FUTURE CLIENT',
     time: 'LATE',
     question: 'And how much does it cost?',
-    direction: 'honestly',
+    direction: '',
     answer: 'Every project is different, so I quote after a short call, based on its size and what’s included.',
   },
   {
     topic: 'time',
-    asker: 'THE PRODUCER',
+    asker: 'YOU',
     time: 'LATE',
     question: 'How long does a website take?',
     direction: 'checks the calendar',
@@ -80,7 +80,7 @@ export const FAQS = [
     asker: 'EVERYONE AT ONCE',
     time: 'LAST SCENE',
     question: 'Okay, how do we start?',
-    direction: 'points at the exit sign',
+    direction: '',
     answer: 'Book a screening on the Contact page. Tell me what you’re making and I’ll get back to you to talk it through.',
   },
 ];
