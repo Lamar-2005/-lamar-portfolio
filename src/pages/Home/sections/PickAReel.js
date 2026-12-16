@@ -14,7 +14,7 @@ function Screen({ channel }) {
     return (
       <>
         <p className="tv__name">Lili</p>
-        <p className="tv__line">nine channels, pick one</p>
+        <p className="tv__line">eight channels, pick one</p>
       </>
     );
   }

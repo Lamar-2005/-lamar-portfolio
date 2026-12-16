@@ -4,6 +4,7 @@ import Decrypt from '../../components/fx/Decrypt';
 import { Link } from 'react-router-dom';
 import { sendMessage } from '../../lib/messages';
 import FilmHoles from '../../components/FilmHoles/FilmHoles';
+import { playSlideClick, playTypeKey, playClap } from '../../lib/sound';
 import './Contact.css';
 
 const EMAIL = 'lamarshehab.business@gmail.com';
@@ -50,7 +51,10 @@ export default function Contact() {
     document.title = 'Contact · Lamar';
   }, []);
 
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  const set = (key) => (e) => {
+    playTypeKey();
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+  };
   const blur = (key) => () => setTouched((t) => ({ ...t, [key]: true }));
   const show = (key) => touched[key] && errors[key];
 
@@ -66,7 +70,9 @@ export default function Contact() {
     try {
       await sendMessage({ ...form, name: form.name.trim(), email: form.email.trim(), message: form.message.trim(), ticketNo });
       setStatus('torn');
-      setTimeout(() => setStatus('sent'), 700);
+      playSlideClick();
+      setTimeout(() => setStatus('sent'), 1100);
+      setTimeout(playClap, 1100);
     } catch (err) {
       setStatus('error');
     }
@@ -176,7 +182,7 @@ export default function Contact() {
                       <button
                         key={t.id}
                         type="button"
-                        className="chip"
+                        className="tf-chip"
                         aria-pressed={form.type === t.id}
                         onClick={() => setForm((f) => ({ ...f, type: t.id }))}
                       >

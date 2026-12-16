@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './Device.css';
 
 /*
@@ -19,6 +19,45 @@ export function figmaEmbed(url) {
   u.searchParams.delete('show-proto-sidebar');
   u.searchParams.delete('t');
   return u.toString();
+}
+
+/** A muted loop that only downloads when it comes near the screen, and pauses when it leaves. */
+function LazyVideo({ src, alt }) {
+  const ref = useRef(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !('IntersectionObserver' in window)) return setNear(true);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setNear(true);
+          v.play?.().catch(() => {});
+        } else if (!v.paused) v.pause();
+      },
+      { rootMargin: '400px' }
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video
+      ref={ref}
+      className="device__media"
+      src={near ? src : undefined}
+      preload={near ? 'auto' : 'none'}
+      autoPlay
+      muted
+      loop
+      playsInline
+      aria-label={alt}
+      onLoadedMetadata={(e) => {
+        // let the screen take the recording's shape so nothing gets cut off
+        const v = e.currentTarget;
+        if (v.videoWidth) v.parentElement.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
+      }}
+    />
+  );
 }
 
 function Screen({ src, kind, alt, prototype, label }) {
@@ -45,20 +84,7 @@ function Screen({ src, kind, alt, prototype, label }) {
   return (
     <>
       {kind === 'video' ? (
-        <video
-          className="device__media"
-          src={src}
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-label={alt}
-          onLoadedMetadata={(e) => {
-            // let the screen take the recording's shape so nothing gets cut off
-            const v = e.currentTarget;
-            if (v.videoWidth) v.parentElement.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
-          }}
-        />
+        <LazyVideo src={src} alt={alt} />
       ) : src ? (
         <img
           className={`device__media ${tall ? 'is-tall' : ''}`}

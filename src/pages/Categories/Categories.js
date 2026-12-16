@@ -198,6 +198,14 @@ export default function Categories() {
                   <p>Nothing on this network yet. New shows are in production.</p>
                 </div>
               )}
+              {cur.slug === 'xr-design' && (
+                <Link to="/cinema" className="pilot" style={{ '--c': color }}>
+                  <small>THE PILOT · ALREADY ON AIR</small>
+                  <b>The cinema</b>
+                  <p>While the XR shows are being made, this site has its own: a 3D cinema with a lobby, rooms and a screen for every project. It runs in the browser and in a VR headset.</p>
+                  <span className="pilot__go">Enter the cinema · VR ready →</span>
+                </Link>
+              )}
               {next && (
                 <button type="button" className="upnext" onClick={() => pick(next.slug)} style={{ '--c': networkOf(next.slug).color }}>
                   <small>UP NEXT</small>

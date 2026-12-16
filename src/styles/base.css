@@ -50,3 +50,21 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* One button voice across the site: condensed Archivo caps on a pill, a small lift on hover. */
+body :is(.hero__cta, .showing__all, .credits__cta, .ap-btn, .pj-btn, .cat-btn, .contact__btn, .stub__send, .cv__download, .no-signal__btn, .ab-btn) {
+  font-family: var(--font-label);
+  font-stretch: 72%;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.25s var(--ease-out), box-shadow 0.25s;
+}
+body :is(.hero__cta, .showing__all, .credits__cta, .ap-btn, .pj-btn, .cat-btn, .contact__btn, .stub__send, .cv__download, .no-signal__btn, .ab-btn):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.7);
+}
+body :is(.hero__cta, .showing__all, .credits__cta, .ap-btn, .pj-btn, .cat-btn, .contact__btn, .stub__send, .cv__download, .no-signal__btn, .ab-btn):active {
+  transform: translateY(0) scale(0.97);
+}

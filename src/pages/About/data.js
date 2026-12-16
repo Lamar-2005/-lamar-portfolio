@@ -4,12 +4,10 @@
 const IMG = `${process.env.PUBLIC_URL}/images/`;
 
 export const INTRO = {
-  eyebrow: 'About · the contact sheets',
+  eyebrow: 'About · the reel',
   title: 'Lamar.',
-  lines: [
-    'Before I designed screens, I spent sixteen years on a competition carpet.',
-    'These are the rolls of film from everything in between.',
-  ],
+  lede: 'Before I designed screens, I spent sixteen years on a competition carpet.',
+  body: 'I’m a UX/UI designer and front-end developer in Cairo, a former national-team rhythmic gymnast, a TEDx speaker and the founder of Milestones. These are the rolls of film from everything in between.',
   portrait: { src: `${IMG}lamar-portrait.png`, alt: 'Portrait of Lamar Shehab' },
 };
 
@@ -51,7 +49,7 @@ export const ROLLS = [
     id: 'roll-label',
     roll: '03',
     title: 'The label.',
-    years: '2025 –',
+    years: '2025 – now',
     text: ['In 2025 I opened my own fashion brand, Milestones. Same instinct, different fabric.'],
     frames: [
       { src: `${IMG}about/milestones-moodboard.jpg`, alt: 'Notebook and a moodboard of tops on an iPad, planning a collection' },
@@ -66,7 +64,7 @@ export const ROLLS = [
     id: 'roll-screen',
     roll: '04',
     title: 'The screen.',
-    years: '2023 –',
+    years: '2023 – now',
     text: [
       'Now I design and build: research in FigJam, interfaces in Figma, code in React.',
       'Fourth year of Digital Art (UX/UI) at EUI, UX/UI internships at ITI (2025) and Asset (2026). It turns out a website is a routine too: rehearse it until it looks easy.',

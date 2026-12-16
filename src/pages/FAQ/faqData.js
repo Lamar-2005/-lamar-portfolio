@@ -14,7 +14,7 @@ export const FAQS = [
     question: 'So what do you actually do?',
     direction: 'counting on her fingers',
     answer:
-      'UX research and UX/UI design, websites I design and code, branding, 3D and XR, photography, and event planning. Nine channels, one person.',
+      'UX research and UX/UI design, websites I design and code, branding, 3D, photography, and XR (coming soon). Eight channels, one person.',
   },
   {
     topic: 'work',

@@ -4,7 +4,7 @@ const IMG = `${process.env.PUBLIC_URL}/images/`;
 export const HOME_TEXT = {
   welcome: 'Welcome to my',
   reelTitle: 'Pick a reel',
-  reelHint: 'Nine channels, one for every kind of work. Hover a channel to preview it on the TV.',
+  reelHint: 'Eight channels, one for every kind of work. Hover a channel to preview it on the TV.',
   showingTitle: 'Now showing',
   showingLead: 'Selected projects, from research and screens to code and the stage.',
   kitTitle: 'The kit',

@@ -233,3 +233,8 @@ html.has-vf textarea { cursor: text !important; }
 }
 .ht > img { display: block; }
 .vf.tag-below .vf__tag { top: auto; bottom: -20px; }
+
+/* touch screens have no cursor, so no viewfinder */
+@media (hover: none), (pointer: coarse) {
+  .vf { display: none !important; }
+}

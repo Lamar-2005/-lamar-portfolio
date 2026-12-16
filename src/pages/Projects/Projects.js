@@ -245,7 +245,7 @@ export default function Projects() {
         </div>
 
         {shown.length > 0 ? (
-          <ol className="listings">
+          <ol className="listings" key={ch}>
             {shown.map((p, i) => {
               const img = mediaUrl(p.thumbnail_path);
               const onAir = current && current.id === p.id;

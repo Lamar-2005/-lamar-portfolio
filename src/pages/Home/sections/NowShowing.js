@@ -4,7 +4,23 @@ import { useFeatured } from '../useLiveHome';
 
 function Poster({ project, index }) {
   return (
-    <li className="poster" style={{ '--i': index }}>
+    <li
+      className="poster"
+      style={{ '--i': index }}
+      onMouseMove={(e) => {
+        // the card leans toward the cursor, and a streak of light follows it
+        const r = e.currentTarget.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        e.currentTarget.style.setProperty('--rx', `${(-y * 10).toFixed(2)}deg`);
+        e.currentTarget.style.setProperty('--ry', `${(x * 12).toFixed(2)}deg`);
+        e.currentTarget.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.setProperty('--rx', '0deg');
+        e.currentTarget.style.setProperty('--ry', '0deg');
+      }}
+    >
       <Link to={`/projects/${project.slug}`} className="poster__link">
         <span className="poster__frame">
           {project.image ? (

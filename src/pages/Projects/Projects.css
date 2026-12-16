@@ -473,3 +473,20 @@
   font-size: 28px;
   color: var(--cream-dim);
 }
+
+/* changing the filter is a channel change: the guide flashes static, then the shows come in one by one */
+.listings { position: relative; }
+.listings::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(239, 230, 214, 0.08) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at center, rgba(239, 230, 214, 0.25), rgba(20, 16, 17, 0.9));
+  animation: listings-static 0.45s steps(5) both;
+}
+@keyframes listings-static { 0% { opacity: 1; } 99% { opacity: 0; } 100% { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .listings::after { display: none; } }

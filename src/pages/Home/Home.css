@@ -792,7 +792,7 @@
 .poster:nth-child(5) { --tilt: -1deg; margin-top: 6px; }
 .poster:hover,
 .poster:focus-within {
-  transform: rotate(0deg) translateY(-14px);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-14px);
   z-index: 1;
 }
 .poster__link {
@@ -1768,3 +1768,24 @@
 .lamar__still:focus-visible .lamar__ht img { filter: none; }
 .lamar__still:hover .ht__dots,
 .lamar__still:focus-visible .ht__dots { opacity: 0; }
+
+/* phones: the stills are too small for the halftone dots to read, so they print as plain black and white */
+@media (max-width: 760px) {
+  .lamar__still .ht__dots { display: none; }
+}
+
+/* a streak of light across the poster card, following the cursor */
+.poster__link { position: relative; }
+.poster__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(circle 160px at var(--gx, 50%) 30%, rgba(255, 248, 235, 0.28), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  mix-blend-mode: soft-light;
+}
+.poster:hover .poster__link::after { opacity: 1; }
+.poster { transition: transform 0.25s var(--ease-out); }

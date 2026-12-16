@@ -312,7 +312,7 @@ export default function Project() {
               <section id="pj-frames" className="fr fr--frames">
                 <header className="frames__head">
                   <SplitFlap as="h2" className="fr__title" text="Every frame" />
-                  <Decrypt as="p" className="frames__count" text={`${gallery.length} FRAMES · CLICK ONE TO WATCH`} />
+                  <Decrypt as="p" className="frames__count" text={`${gallery.length} ${gallery.length === 1 ? 'FRAME' : 'FRAMES'} · CLICK ${gallery.length === 1 ? 'IT' : 'ONE'} TO WATCH`} />
                 </header>
                 <ol className="strip" data-reveal>
                   {gallery.map((m, i) => (
