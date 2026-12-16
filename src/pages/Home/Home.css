@@ -113,10 +113,10 @@
 .hero__welcome {
   position: absolute;
   left: 283.9px;
-  top: 82.62px;
-  font-family: var(--font-label);
-  font-size: 112px;
-  line-height: 158px;
+  top: 40px;
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
+  font-size: 104px;
+  line-height: 150px;
   letter-spacing: 0.6px;
   color: var(--cream);
   white-space: nowrap;
@@ -129,10 +129,10 @@
 }
 .hero__script {
   position: absolute;
-  left: 150px;
-  top: 142.62px;
-  width: 945px;
-  height: 445px;
+  left: 250px;
+  top: 104px;
+  width: 765px;
+  height: 360px;
   pointer-events: none;
   transform: translate(calc((var(--gx) - 0.3) * 18px), calc((var(--gy) - 0.25) * 10px));
   transition: transform 0.6s var(--ease-out);
@@ -146,7 +146,7 @@
   top: 30px;
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-screen);
+  font-family: var(--font-tv);
   font-size: 26px;
   letter-spacing: 0.04em;
   color: rgba(239, 230, 214, 0.85);
@@ -352,7 +352,7 @@
   overflow: hidden;
   background: #120d0e;
   color: var(--cream);
-  font-family: var(--font-screen);
+  font-family: var(--font-tv);
   animation: tv-tune 0.5s ease-out;
 }
 @keyframes tv-tune {
@@ -564,7 +564,7 @@
 }
 .guide__name {
   padding-left: 18px;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 23px;
   line-height: 1;
   white-space: nowrap;
@@ -673,7 +673,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
 }
 .lamar__still--1:hover,
 .lamar__still--4:hover {
@@ -893,7 +892,7 @@
   letter-spacing: 0.03em;
 }
 .poster__title {
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 23px;
   line-height: 1.08;
   min-height: 50px;
@@ -1192,7 +1191,7 @@
   transform: translate(-50%, -50%) rotate(-90deg);
 }
 .canister__words b {
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-weight: 400;
   font-size: 70.46px;
   line-height: 70.46px;
@@ -1286,7 +1285,7 @@
 .credits__item dd {
   max-width: 432.22px;
   margin: 0;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 29.16px;
   line-height: 33.24px;
   color: var(--cream);
@@ -1310,7 +1309,7 @@
   min-width: 0;
 }
 .credits__label {
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.08em;
   color: var(--pink);
@@ -1416,7 +1415,7 @@
   gap: 10.38px;
   padding: 0 15.58px 0 5.19px;
   color: var(--pink);
-  font-family: var(--font-screen);
+  font-family: var(--font-tv);
   font-size: 27.26px;
   line-height: 27.26px;
 }
@@ -1685,3 +1684,87 @@
 @media (max-width: 420px) {
   .home--stack .player__time span { display: none; }
 }
+
+/* ---------- hero: who this is + the two next steps ---------- */
+.hero__intro {
+  /* one clean band along the bottom of the screen: who on the left, what next on the right */
+  position: absolute;
+  left: 70px;
+  right: 70px;
+  top: 478px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(239, 230, 214, 0.22);
+  opacity: 0;
+}
+.is-ready .hero__intro { animation: hero-intro 0.9s 2.6s var(--ease-out) forwards; }
+@keyframes hero-intro {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+.hero__who {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 22px;
+  letter-spacing: 0.01em;
+  color: rgba(239, 230, 214, 0.9);
+}
+.hero__who b { font-weight: 700; color: var(--cream); }
+.hero__ctas { display: flex; gap: 14px; }
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 24px;
+  border: 2px solid rgba(239, 230, 214, 0.7);
+  border-radius: 999px;
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cream);
+  transition: background 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+}
+.hero__cta:hover { transform: translateY(-2px); background: rgba(239, 230, 214, 0.12); }
+.hero__cta--main { border-color: var(--cream); background: var(--cream); color: var(--ink); }
+.hero__cta--main:hover { background: var(--pink); border-color: var(--pink); }
+.home--stack .hero__intro { top: auto; right: 4%; left: 4%; bottom: 5%; flex-direction: column; text-align: center; gap: 8px; padding-top: 10px; }
+.home--stack .hero__who { font-size: 3.4cqw; }
+.home--stack .hero__cta { height: 36px; padding: 0 14px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .hero__intro { opacity: 1; } }
+
+/* ---------- Lamar section: the frames are projects now ---------- */
+.lamar__still { display: block; overflow: hidden; text-decoration: none; cursor: pointer; }
+.lamar__still .lamar__ht img { object-fit: cover; object-position: 50% 0; filter: grayscale(1) contrast(1.05); }
+.lamar__label {
+  position: absolute;
+  z-index: 2;
+  left: 10px;
+  top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(28, 20, 21, 0.85);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cream);
+  opacity: 0;
+  translate: 0 -6px;
+  transition: opacity 0.25s, translate 0.25s var(--ease-out);
+}
+.lamar__still:hover .lamar__label,
+.lamar__still:focus-visible .lamar__label { opacity: 1; translate: 0 0; }
+.lamar__still--2:hover,
+.lamar__still--3:hover { z-index: 1; transform: translateY(-10px); }
+/* hover a project frame: the dots clear and the work shows in full colour */
+.lamar__still .lamar__ht img,
+.lamar__still .ht__dots { transition: filter 0.5s var(--ease-out), opacity 0.5s var(--ease-out); }
+.lamar__still:hover .lamar__ht img,
+.lamar__still:focus-visible .lamar__ht img { filter: none; }
+.lamar__still:hover .ht__dots,
+.lamar__still:focus-visible .ht__dots { opacity: 0; }

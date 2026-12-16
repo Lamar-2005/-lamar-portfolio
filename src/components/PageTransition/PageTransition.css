@@ -135,7 +135,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: min(30vh, 250px);
   line-height: 1;
   color: var(--cream);
@@ -154,7 +154,7 @@
   text-align: center;
 }
 .leader__next {
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 15px;
   letter-spacing: 0.12em;
   color: var(--pink);

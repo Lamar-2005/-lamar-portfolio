@@ -55,12 +55,15 @@ export function useProjects() {
   }, []);
 }
 
-/** The nine categories, in channel order. */
+/** Channels kept off the site until they have work in them. */
+export const HIDDEN_CATEGORIES = ['events'];
+
+/** The categories, in channel order. */
 export function useCategories() {
   return useQuery(async () => {
     const { data, error } = await supabase.from('categories').select('id, name, slug, screen_no, description, cover_path').order('sort_order');
     if (error) throw error;
-    return data;
+    return data.filter((c) => !HIDDEN_CATEGORIES.includes(c.slug));
   }, []);
 }
 

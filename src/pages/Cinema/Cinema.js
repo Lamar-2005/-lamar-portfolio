@@ -62,7 +62,8 @@ function useFirstVideos() {
         if (!alive || !data) return;
         const map = {};
         data.forEach((m) => {
-          if (!map[m.project_id]) map[m.project_id] = mediaUrl(m.storage_path);
+          // YouTube links can't be drawn onto the 3D screen, so those projects show their cover instead
+          if (!map[m.project_id] && !/youtu/.test(m.storage_path)) map[m.project_id] = mediaUrl(m.storage_path);
         });
         setVideos(map);
       });
@@ -164,7 +165,7 @@ export default function Cinema() {
     const color = networkOf(film.category?.slug).color;
     const info = { ...film, channel: channelOf(film.category), year: yearOf(film.project_date) };
     const frames = filmMedia
-      .filter((m) => m.kind !== 'model')
+      .filter((m) => m.kind !== 'model' && !/youtu/.test(m.storage_path))
       .sort((a, b) => (b.is_cover ? 1 : 0) - (a.is_cover ? 1 : 0) || a.sort_order - b.sort_order)
       .map((m) => ({ kind: m.kind, src: mediaUrl(m.storage_path), label: m.caption || 'A frame' }));
     return [

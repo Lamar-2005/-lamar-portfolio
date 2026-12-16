@@ -169,7 +169,7 @@
   padding: 4px 12px;
   background: var(--cream);
   color: var(--ink);
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: clamp(14px, 2vh, 18px);
   letter-spacing: 0.14em;
   animation: ns-blink 2.6s steps(1) infinite;
@@ -184,7 +184,7 @@
 .no-signal__code {
   position: relative;
   margin: 0;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-weight: 400;
   font-size: clamp(150px, min(38vh, 26vw), 400px);
   line-height: 0.9;
@@ -222,7 +222,7 @@
 }
 .no-signal__title {
   margin: 0;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-weight: 400;
   font-size: clamp(22px, 3.4vh, 30px);
   line-height: 1.15;

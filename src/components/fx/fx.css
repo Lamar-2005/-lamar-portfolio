@@ -165,7 +165,7 @@ html.has-vf textarea { cursor: text !important; }
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease;
-  font-family: var(--font-screen);
+  font-family: var(--font-tv);
 }
 .vf.is-live { opacity: 1; }
 .vf[data-mode='text'] { opacity: 0; }

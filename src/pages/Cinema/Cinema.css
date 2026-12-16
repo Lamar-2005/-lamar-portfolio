@@ -20,7 +20,7 @@
   padding: 9px 16px;
   border-radius: 999px;
   background: rgba(11, 9, 9, 0.7);
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -57,7 +57,7 @@
   animation: cin-up 0.9s var(--ease-out) 0.6s both;
 }
 @keyframes cin-up { from { opacity: 0; translate: -50% 30px; } }
-.cin__ch { margin: 0; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.12em; color: var(--pink); }
+.cin__ch { margin: 0; font-family: var(--font-label); font-stretch: 72%; font-weight: 800; font-size: 13px; letter-spacing: 0.12em; color: var(--pink); }
 .cin__title {
   margin: 4px 0 2px;
   font-family: var(--font-display);
@@ -86,7 +86,7 @@
   padding: 11px 20px;
   border-radius: 999px;
   background: var(--cream);
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -104,7 +104,7 @@
   border: 1px solid rgba(239, 230, 214, 0.4);
   border-radius: 999px;
   background: rgba(11, 9, 9, 0.7);
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.1em;
   color: var(--cream);

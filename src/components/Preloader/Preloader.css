@@ -43,7 +43,7 @@
   flex-direction: column;
   gap: 4px;
   color: var(--cream);
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
 }
 .clapper__status span {
   font-size: clamp(14px, 2.2vh, 22px);
@@ -73,7 +73,7 @@
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--muted);
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: clamp(12px, 2vh, 19px);
   letter-spacing: 0.04em;
   transition: background 160ms, color 160ms;
@@ -160,7 +160,7 @@
   border-bottom: 2px solid var(--cream);
 }
 .clapper__label {
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: clamp(13px, 1.8vh, 18px);
   letter-spacing: 0.06em;
   color: var(--cream-dim);
@@ -198,7 +198,7 @@
   border-right: 2px solid var(--cream);
 }
 .clapper__cell b {
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-weight: 400;
   font-size: clamp(40px, 11vh, 120px);
   line-height: 0.9;
@@ -233,7 +233,7 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: clamp(13px, 2.2vh, 22px);
   letter-spacing: 0.04em;
   color: var(--cream-dim);
@@ -258,7 +258,7 @@
   border: 6px solid var(--cream);
   background: var(--cherry);
   color: var(--cream);
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: clamp(70px, 16vh, 180px);
   box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
   animation: clap-stamp 380ms cubic-bezier(0.3, 1.6, 0.5, 1) both;

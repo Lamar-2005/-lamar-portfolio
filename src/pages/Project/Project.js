@@ -2,13 +2,13 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { Link, useParams } from 'react-router-dom';
 import SplitFlap from '../../components/fx/SplitFlap';
 import Decrypt from '../../components/fx/Decrypt';
-import Halftone from '../../components/fx/Halftone';
 import { useReel, useReelLayout, useReveal } from '../Home/useReel';
 import PlayerBar from '../Home/PlayerBar';
 import { channelOf, mediaUrl, useProject, yearOf } from '../../lib/projects';
 import { playChannelSwitch, playSlideClick, playTypeKey } from '../../lib/sound';
 import Device from '../../components/Device/Device';
 import './Project.css';
+import ScrollHint from '../../components/ScrollHint/ScrollHint';
 
 // three.js only loads on pages that have a 3D model
 const ModelViewer = lazy(() => import('../../components/ModelViewer/ModelViewer'));
@@ -218,8 +218,8 @@ export default function Project() {
               </div>
               {cover && (
                 <figure className="title__poster">
-                  {/* printed as halftone like the photos on Home; hover opens a lens onto the real image */}
-                  <Halftone className="title__ht" src={cover} alt={`${p.title}, cover`} cell={5} lens={130} loading="eager" />
+                  {/* the work in full colour: this is the first thing a visitor sees of it */}
+                  <img src={cover} alt={`${p.title}, cover`} loading="eager" />
                   <span className="title__tag" aria-hidden="true">
                     {ch}
                   </span>
@@ -227,33 +227,47 @@ export default function Project() {
               )}
             </section>
 
-            {/* 2 · the brief */}
+            {/* 2 · the brief: the challenge, the goals, and the facts on a slate along the bottom */}
             <section id="pj-brief" className="fr fr--brief">
-              <SplitFlap as="h2" className="fr__title" text="The brief" />
-              {(p.description || p.summary) && (
-                <p className="brief__quote" data-reveal>
-                  “{p.description || p.summary}”
-                </p>
-              )}
-              {objectives.length > 0 && (
-                <>
-                  <p className="fr__label">The goal</p>
-                  <ol className="brief__list" data-reveal>
-                    {objectives.map((o, i) => (
-                      <li key={o} style={{ '--i': i }}>
-                        <span>{String(i + 1).padStart(2, '0')}</span>
-                        {o.charAt(0).toUpperCase() + o.slice(1)}
-                      </li>
-                    ))}
-                  </ol>
-                </>
-              )}
-              {p.target_audience && (
-                <p className="brief__for">
-                  <b>For:</b> {p.target_audience}
-                </p>
-              )}
-              {p.type && <p className="brief__type">{p.type.name}</p>}
+              <header className="brief__head">
+                <SplitFlap as="h2" className="fr__title" text="The brief" />
+                {p.type && <p className="brief__type">{p.type.name}</p>}
+              </header>
+              <div className="brief__body">
+                <div className="brief__challenge" data-reveal>
+                  <p className="fr__label">The challenge</p>
+                  <p className={`brief__quote ${(p.description || p.summary || '').length > 260 ? 'is-long' : ''}`}>{p.description || p.summary}</p>
+                </div>
+                {objectives.length > 0 && (
+                  <div className="brief__goals" data-reveal>
+                    <p className="fr__label">The goal</p>
+                    <ol className="brief__list">
+                      {objectives.slice(0, 5).map((o, i) => (
+                        <li key={o} style={{ '--i': i }}>
+                          <span>{String(i + 1).padStart(2, '0')}</span>
+                          {o.charAt(0).toUpperCase() + o.slice(1)}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </div>
+              <dl className="brief__slate" data-reveal>
+                {[
+                  ['For', p.target_audience],
+                  ['My role', p.role],
+                  ['Client', p.client?.name],
+                  ['Year', year],
+                  ['Tools', p.tools.join(', ')],
+                ]
+                  .filter(([, v]) => v)
+                  .map(([k, v], i) => (
+                    <div key={k} style={{ '--i': i }}>
+                      <dt>{k}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+              </dl>
             </section>
 
             {/* 3 · on screen: the work inside the device it was made for */}
@@ -351,47 +365,64 @@ export default function Project() {
               </section>
             )}
 
-            {/* 5 · box office */}
+            {/* 5 · box office: the credits set like the billing block at the bottom of a film poster */}
             <section id="pj-credits" className="fr fr--credits">
-              <SplitFlap as="h2" className="fr__title" text="Box office" />
-              <dl className="credits__list" data-reveal>
-                <div>
-                  <dt>Directed by</dt>
-                  <dd>Lamar Shehab</dd>
+              <div className="bill" data-reveal>
+                <p className="bill__presents">A Lamar Shehab production</p>
+                <h2 className="bill__title">{p.title}</h2>
+                <p className="bill__block">
+                  <span>
+                    <small>directed by</small> Lamar Shehab
+                  </span>
+                  {p.contributions && (
+                    <span>
+                      <small>with</small> {p.contributions}
+                    </span>
+                  )}
+                  {p.role && (
+                    <span>
+                      <small>role</small> {p.role}
+                    </span>
+                  )}
+                  {p.client && (
+                    <span>
+                      <small>for</small> {p.client.name}
+                    </span>
+                  )}
+                  {p.tools.length > 0 && (
+                    <span>
+                      <small>made with</small> {p.tools.join(' · ')}
+                    </span>
+                  )}
+                  {year && (
+                    <span>
+                      <small>released</small> {year}
+                    </span>
+                  )}
+                </p>
+                <p className="bill__rating">
+                  <i>{ch}</i> {p.category?.name}
+                  {p.type ? ` · ${p.type.name}` : ''}
+                </p>
+                <div className="credits__actions">
+                  <Link className="pj-btn pj-btn--light" to="/contact">
+                    Work with me
+                  </Link>
+                  <Link className="pj-btn pj-btn--ghost" to="/projects">
+                    All projects
+                  </Link>
                 </div>
-                {p.contributions && (
-                  <div>
-                    <dt>With</dt>
-                    <dd>{p.contributions}</dd>
-                  </div>
-                )}
-                {meta.map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="credits__actions">
-                <Link className="pj-btn pj-btn--light" to="/contact">
-                  Book a screening
-                </Link>
-                <Link className="pj-btn pj-btn--ghost" to="/projects">
-                  All projects
-                </Link>
               </div>
               {p.siblings.length > 0 && (
-                <aside className="credits__more" data-reveal>
-                  <p className="fr__label fr__label--pink">{p.moreFromChannel ? `Also on ${ch}` : 'Up next on other channels'}</p>
+                <aside className="pjnext" data-reveal>
+                  <p className="pjnext__label">{p.moreFromChannel ? `Up next on ${ch}` : 'Up next'}</p>
                   <ul>
-                    {p.siblings.map((s, i) => (
-                      <li key={s.slug} style={{ '--i': i }}>
-                        <Link to={`/projects/${s.slug}`} onMouseEnter={playTypeKey}>
-                          {s.thumbnail_path && <img src={mediaUrl(s.thumbnail_path)} alt="" loading="lazy" />}
-                          <span>
-                            <b>{s.title}</b>
-                            {s.summary}
-                          </span>
+                    {p.siblings.slice(0, 3).map((s2, i) => (
+                      <li key={s2.slug} style={{ '--i': i }}>
+                        <Link to={`/projects/${s2.slug}`} onMouseEnter={playTypeKey}>
+                          <span className="pjnext__poster">{s2.thumbnail_path && <img src={mediaUrl(s2.thumbnail_path)} alt="" loading="lazy" />}</span>
+                          <b>{s2.title}</b>
+                          <span className="pjnext__go">Watch →</span>
                         </Link>
                       </li>
                     ))}
@@ -403,6 +434,7 @@ export default function Project() {
         </div>
       </div>
 
+      <ScrollHint show={isReel} progress={progress} />
       <PlayerBar
         progress={progress}
         active={active}

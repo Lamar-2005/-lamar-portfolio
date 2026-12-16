@@ -22,7 +22,7 @@
 }
 .cv__eyebrow {
   margin: 0 0 26px;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 15px;
   letter-spacing: 0.14em;
   color: var(--pink);
@@ -56,7 +56,7 @@
 }
 .cv__surname {
   margin: 4px 0 18px;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: clamp(18px, 2.2vw, 26px);
   letter-spacing: 0.32em;
   text-transform: uppercase;
@@ -94,7 +94,7 @@
   padding: 13px 26px;
   border-radius: 999px;
   background: var(--cherry);
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 16px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -200,7 +200,7 @@
 .cv__after { margin: 10px 0 30px; font-size: 17px; color: var(--cream-dim); }
 .cv__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 30px; }
 .cv__contact {
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 16px;
   letter-spacing: 0.1em;
   text-transform: uppercase;

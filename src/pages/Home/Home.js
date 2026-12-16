@@ -9,6 +9,7 @@ import NowShowing from './sections/NowShowing';
 import TheKit from './sections/TheKit';
 import EndCredits from './sections/EndCredits';
 import './Home.css';
+import ScrollHint from '../../components/ScrollHint/ScrollHint';
 
 const SECTION_IDS = CHAPTERS.map((c) => c.id);
 
@@ -38,6 +39,7 @@ export default function Home({ ready = true }) {
         </div>
       </div>
       <PlayerBar progress={progress} active={active} onJump={goTo} scale={scale} isReel={isReel} />
+      <ScrollHint show={isReel && ready} progress={progress} />
     </div>
   );
 }

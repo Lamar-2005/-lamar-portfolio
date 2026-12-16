@@ -1,0 +1,39 @@
+.scroll-hint {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px 10px 18px;
+  border-radius: 999px;
+  background: rgba(11, 9, 9, 0.78);
+  box-shadow: 0 0 0 1px rgba(239, 230, 214, 0.18), 0 14px 30px -14px #000;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  pointer-events: none;
+  translate: 0 -50%;
+  backdrop-filter: blur(6px);
+  animation: scroll-hint-in 0.6s 3.4s var(--ease-out) both;
+  transition: opacity 0.5s, translate 0.5s var(--ease-out);
+}
+.scroll-hint i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cherry);
+  font-style: normal;
+  animation: scroll-hint-nudge 1.4s ease-in-out infinite;
+}
+.scroll-hint.is-gone { opacity: 0; translate: 20px -50%; }
+@keyframes scroll-hint-in { from { opacity: 0; translate: 30px -50%; } }
+@keyframes scroll-hint-nudge { 50% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint, .scroll-hint i { animation: none; }
+}

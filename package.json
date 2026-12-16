@@ -4,7 +4,7 @@
   "private": true,
   "homepage": ".",
   "dependencies": {
-    "@fontsource/anton": "^5.3.0",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/archivo": "^5.3.0",
     "@fontsource/bodoni-moda": "^5.3.0",
     "@fontsource/vt323": "^5.3.0",

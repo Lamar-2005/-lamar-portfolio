@@ -1,258 +1,170 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SplitFlap from '../../components/fx/SplitFlap';
-import Decrypt from '../../components/fx/Decrypt';
-import Halftone from '../../components/fx/Halftone';
-import { prefersReducedMotion } from '../../components/fx/useInView';
-import useContent from '../../lib/useContent';
-import { useReel, useReelLayout, useReveal } from '../Home/useReel';
-import PlayerBar from '../Home/PlayerBar';
-import { ABOUT_CHAPTERS, CHAPTERS, ENDING, ON_RECORD, OPENING } from './data';
+import useInView from '../../components/fx/useInView';
+import FilmHoles from '../../components/FilmHoles/FilmHoles';
+import { mediaUrl, useProjects } from '../../lib/projects';
+import { playSlideClick, playTypeKey } from '../../lib/sound';
+import { ENDING, INTRO, ROLLS } from './data';
 import './About.css';
 
 /*
- * About · a short documentary in four chapters.
- * One continuous strip of film like Home: every scene runs edge to edge, separated only
- * by the thin black frame line, with a chapter card, a big picture and a few
- * lines of the story. Pictures drift slower than the film as it pans (parallax).
+ * About · the contact sheets.
+ * Each chapter of Lamar's life is a roll of film printed as a contact sheet:
+ * black and white frames on a strip, the good ones circled in red grease pencil
+ * with a note beside them. Hover a frame and it comes up in colour.
+ * The last roll is printed from the work itself.
  */
-const WIDTHS = { open: 1040, carpet: 1560, coach: 1240, screen: 1560, label: 1240, record: 1120, end: 1100 };
-const LINE = 8; // the black frame line between scenes
-const FRAME_W = Object.values(WIDTHS).reduce((a, b) => a + b, 0) + LINE * (Object.keys(WIDTHS).length - 1);
-const SECTION_IDS = ABOUT_CHAPTERS.map((c) => c.id);
 
-/** The chapter's story: a few calm lines under the title, fading in when the chapter arrives. */
-function Story({ lines }) {
+// a slightly wobbly loop, the way a grease pencil circle never quite closes
+const CIRCLE = 'M 52 8 C 82 4, 104 24, 101 54 C 98 86, 66 104, 38 98 C 10 92, -2 62, 6 36 C 12 16, 34 6, 60 10';
+const CROSS = 'M 12 14 L 92 90 M 90 12 L 14 92';
+
+const pad = (n) => String(n).padStart(2, '0');
+const SCREEN_PICKS = ['cult', 'awg-brand-identity', 'lamar-smartwatch-os', 'edu-quest', 'susho', 'falcon-cpm'];
+
+function Frame({ frame, index, roll, to }) {
+  const body = (
+    <>
+      <span className="cs-frame__pic">
+        <img src={frame.src} alt={frame.alt} loading="lazy" />
+      </span>
+      <span className="cs-frame__num" aria-hidden="true">
+        {roll}
+        {pad(index + 1)}A ▸
+      </span>
+      {frame.pick && (
+        <svg className="cs-mark cs-mark--circle" viewBox="0 0 110 106" preserveAspectRatio="none" aria-hidden="true">
+          <path d={CIRCLE} pathLength="1" />
+        </svg>
+      )}
+      {frame.reject && (
+        <svg className="cs-mark cs-mark--cross" viewBox="0 0 106 106" preserveAspectRatio="none" aria-hidden="true">
+          <path d={CROSS} pathLength="1" />
+        </svg>
+      )}
+      {frame.note && <span className="cs-note">{frame.note}</span>}
+    </>
+  );
+  const cls = `cs-frame ${frame.pick ? 'is-pick' : ''} ${frame.wide ? 'is-wide' : ''}`;
   return (
-    <div className="story" data-reveal>
-      {lines.map((l) => (
-        <p key={l}>{l}</p>
-      ))}
-    </div>
+    <li className={cls} style={{ '--i': index }} onMouseEnter={playTypeKey}>
+      {to ? (
+        <Link to={to} className="cs-frame__link" aria-label={`Open ${frame.alt}`}>
+          {body}
+        </Link>
+      ) : (
+        body
+      )}
+    </li>
   );
 }
 
-function ChapterCard({ ch, light }) {
-  return (
-    <header className={`card ${light ? 'card--light' : ''}`}>
-      <Decrypt as="p" className="card__number" text={ch.number.toUpperCase()} />
-      <SplitFlap as="h2" className="card__title" text={ch.title} />
-      <Decrypt as="p" className="card__slug" text={ch.slug} />
-    </header>
-  );
-}
+function Roll({ roll, frames }) {
+  const ref = useRef(null);
+  const seen = useInView(ref, 0.25);
+  useEffect(() => {
+    if (seen) playSlideClick(); // the shutter, as the roll comes up on the light table
+  }, [seen]);
 
-/* ---------------- scenes ---------------- */
-
-function Opening({ o }) {
   return (
-    <section id="doc-open" className="scene open" style={{ '--w': WIDTHS.open }}>
-      <Decrypt as="p" className="open__byline" text={o.byline.toUpperCase()} />
-      <h1 className="open__title">
-        <SplitFlap text={o.title} replay={false} />
-      </h1>
-      <p className="open__sub">{o.sub}</p>
-      <ul className="open__meta">
-        {o.meta.map((m) => (
-          <li key={m}>{m}</li>
-        ))}
-      </ul>
-      <p className="open__hint" aria-hidden="true">
-        scroll or drag to roll the film →
-      </p>
-    </section>
-  );
-}
-
-function Carpet({ ch }) {
-  return (
-    <section id="doc-carpet" className="scene carpet" style={{ '--w': WIDTHS.carpet }}>
-      <div className="carpet__photo parallax">
-        <Halftone src={ch.photo.src} alt={ch.photo.alt} cell={7} light paper="#1a0507" ink="#efe6d6" lens={130} loading="eager" />
-      </div>
-      <ChapterCard ch={ch} />
-      <Story lines={ch.subtitles} />
-    </section>
-  );
-}
-
-function Coach({ ch }) {
-  return (
-    <section id="doc-coach" className="scene coach" style={{ '--w': WIDTHS.coach }}>
-      <ChapterCard ch={ch} light />
-      {/* a stopwatch whose hand sweeps as the film rolls past */}
-      <svg className="coach__watch parallax" viewBox="0 0 400 440" aria-hidden="true">
-        <rect x="178" y="6" width="44" height="26" rx="6" />
-        <rect x="192" y="28" width="16" height="22" />
-        <circle cx="200" cy="250" r="176" className="coach__rim" />
-        <circle cx="200" cy="250" r="160" className="coach__face" />
-        {Array.from({ length: 60 }, (_, k) => (
-          <line
-            key={k}
-            x1="200"
-            y1={k % 5 ? 98 : 92}
-            x2="200"
-            y2="108"
-            transform={`rotate(${k * 6} 200 250)`}
-            className={k % 5 ? 'coach__tick' : 'coach__tick coach__tick--big'}
-          />
-        ))}
-        <g className="coach__hand">
-          <line x1="200" y1="270" x2="200" y2="112" />
-          <circle cx="200" cy="250" r="9" />
-        </g>
-      </svg>
-      <p className="coach__line">{ch.line}</p>
-      <Story lines={ch.subtitles} />
-    </section>
-  );
-}
-
-function Screen({ ch }) {
-  return (
-    <section id="doc-screen" className="scene screen" style={{ '--w': WIDTHS.screen }}>
-      <ChapterCard ch={ch} />
-      <figure className="screen__monitor parallax">
-        <div className="screen__glass">
-          <img src={ch.shot.src} alt={ch.shot.alt} />
-          <span className="screen__rec" aria-hidden="true">
-            <i /> REC
-          </span>
-        </div>
-        <figcaption>{ch.caption}</figcaption>
-      </figure>
-      <Story lines={ch.subtitles} />
-    </section>
-  );
-}
-
-function Label({ ch }) {
-  return (
-    <section id="doc-label" className="scene label" style={{ '--w': WIDTHS.label }}>
-      <ChapterCard ch={ch} />
-      {/* a woven clothing label, stitched at both ends */}
-      <div className="label__tag parallax" aria-hidden="true">
-        <div className="label__ribbon">
-          <span className="label__brand">{ch.tag.brand}</span>
-          <span className="label__line">{ch.tag.line}</span>
-        </div>
-        <div className="label__care">
-          {ch.tag.care.map((c) => (
-            <span key={c}>{c}</span>
+    <section id={roll.id} ref={ref} className={`cs-roll ${seen ? 'is-in' : ''}`}>
+      <header className="cs-roll__head">
+        <p className="cs-roll__meta">
+          <span>Roll {roll.roll}</span>
+          <span>{roll.years}</span>
+        </p>
+        <SplitFlap as="h2" className="cs-roll__title" text={roll.title} trigger={seen} />
+        <div className="cs-roll__text">
+          {roll.text.map((t) => (
+            <p key={t}>{t}</p>
           ))}
         </div>
+      </header>
+
+      <div className="cs-strip" aria-label={`Roll ${roll.roll} contact sheet`}>
+        <p className="cs-strip__edge" aria-hidden="true">
+          LAMAR 400 · ROLL {roll.roll} · {roll.title.replace('.', '').toUpperCase()}
+        </p>
+        <ol className="cs-strip__frames">
+          {frames.map((f, i) => (
+            <Frame key={f.src + i} frame={f} index={i} roll={roll.roll} to={f.to} />
+          ))}
+        </ol>
       </div>
-      <Story lines={ch.subtitles} />
     </section>
   );
 }
-
-function OnRecord({ rows }) {
-  return (
-    <section id="doc-record" className="scene record" style={{ '--w': WIDTHS.record }}>
-      <Decrypt as="p" className="record__kicker" text="ON THE RECORD" />
-      <ul className="record__supers" data-reveal>
-        {rows.map((r, i) => (
-          <li key={r.name} className="super" style={{ '--i': i }}>
-            <b>{r.name}</b>
-            <span>{r.role}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function Ending({ e }) {
-  return (
-    <section id="doc-end" className="scene end" style={{ '--w': WIDTHS.end }}>
-      <SplitFlap as="h2" className="end__title" text={e.title} />
-      <p className="end__text">{e.text}</p>
-      <div className="end__actions">
-        <Link className="btn btn--solid" to="/contact">Book a screening</Link>
-        <Link className="btn" to="/cv">Read the CV</Link>
-        <Link className="btn" to="/projects">See the work</Link>
-      </div>
-      <a className="end__email" href={`mailto:${e.email}`}>
-        {e.email} <span aria-hidden="true">↗</span>
-      </a>
-    </section>
-  );
-}
-
-/* ---------------- the film ---------------- */
 
 export default function About() {
-  const { content } = useContent('about', {});
-  const opening = content.opening || OPENING;
-  const ch = content.chapters || CHAPTERS;
-  const record = content.onRecord || ON_RECORD;
-  const ending = content.ending || ENDING;
+  const { data: projects } = useProjects();
+  const [ready, setReady] = useState(false);
 
-  const isReel = useReelLayout();
-  const { scrollerRef, scale, progress, active, goTo } = useReel(isReel, SECTION_IDS);
-  useReveal(scrollerRef, [isReel]);
-
-  // parallax: each scene knows where it is relative to the middle of the screen (-1 … 1)
   useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller || prefersReducedMotion()) return undefined;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const mid = isReel ? window.innerWidth / 2 : window.innerHeight / 2;
-      const size = isReel ? window.innerWidth : window.innerHeight;
-      scroller.querySelectorAll('.scene').forEach((s) => {
-        const r = s.getBoundingClientRect();
-        const center = isReel ? r.left + r.width / 2 : r.top + r.height / 2;
-        s.style.setProperty('--p', Math.max(-1.5, Math.min(1.5, (center - mid) / size)).toFixed(3));
-      });
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    scroller.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(raf);
-      scroller.removeEventListener('scroll', onScroll);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [isReel, scale, scrollerRef]);
+    document.title = 'About · Lamar';
+    const t = setTimeout(() => setReady(true), 60);
+    return () => clearTimeout(t);
+  }, []);
 
-  const stageStyle = isReel ? { width: FRAME_W * scale, height: 832 * scale } : undefined;
-  const frameStyle = isReel ? { width: FRAME_W, transform: `scale(${scale})` } : undefined;
+  // the last roll is printed from the work: six projects, the first three circled
+  const workFrames = useMemo(() => {
+    const list = (projects || []).filter((p) => p.thumbnail_path);
+    const picks = [...SCREEN_PICKS.map((s) => list.find((p) => p.slug === s)).filter(Boolean), ...list.filter((p) => !SCREEN_PICKS.includes(p.slug))].slice(0, 6);
+    return picks.map((p, i) => ({
+      src: mediaUrl(p.thumbnail_path),
+      alt: p.title,
+      to: `/projects/${p.slug}`,
+      wide: true,
+      pick: i < 3,
+      note: i < 3 ? p.title : undefined,
+    }));
+  }, [projects]);
 
   return (
-    <div className={`about ${isReel ? 'about--reel' : 'about--stack'}`}>
-      <div className="about__scroller" ref={scrollerRef} tabIndex={-1}>
-        <div className="about__stage" style={stageStyle}>
-          <main className="about__frame weave" style={frameStyle}>
-            <div className="about__holes about__holes--top" aria-hidden="true" />
-            <div className="about__holes about__holes--bottom" aria-hidden="true" />
-            <Opening o={opening} />
-            <Carpet ch={ch.carpet} />
-            <Coach ch={ch.coach} />
-            <Screen ch={ch.screen} />
-            <Label ch={ch.label} />
-            <OnRecord rows={record} />
-            <Ending e={ending} />
-          </main>
+    <div className={`cs ${ready ? 'is-ready' : ''}`}>
+      <FilmHoles />
+
+      <header className="cs-intro">
+        <p className="cs-intro__eyebrow">{INTRO.eyebrow}</p>
+        <div className="cs-intro__row">
+          <SplitFlap as="h1" className="cs-intro__title" text={INTRO.title} replay={false} />
+          <figure className="cs-intro__portrait">
+            <img src={INTRO.portrait.src} alt={INTRO.portrait.alt} />
+            <figcaption>00A ▸</figcaption>
+          </figure>
         </div>
-      </div>
-      <PlayerBar
-        progress={progress}
-        active={active}
-        onJump={goTo}
-        scale={scale}
-        isReel={isReel}
-        chapters={ABOUT_CHAPTERS}
-        label="Documentary chapters"
-        alwaysDocked
-      />
+        <div className="cs-intro__lines">
+          {INTRO.lines.map((l) => (
+            <p key={l}>{l}</p>
+          ))}
+        </div>
+        <p className="cs-intro__hint" aria-hidden="true">
+          Scroll down the light table ↓
+        </p>
+      </header>
+
+      {ROLLS.map((r) => (
+        <Roll key={r.id} roll={r} frames={r.projects ? workFrames : r.frames} />
+      ))}
+
+      <section className="cs-end">
+        <SplitFlap as="h2" className="cs-end__title" text={ENDING.title} />
+        <p className="cs-end__text">{ENDING.text}</p>
+        <div className="cs-end__actions">
+          <Link className="cs-btn cs-btn--solid" to="/contact">
+            Work with me
+          </Link>
+          <a className="cs-btn" href={`${process.env.PUBLIC_URL}/cv/Lamar-Shehab-CV.pdf`} download="Lamar-Shehab-CV.pdf">
+            Download CV ↓
+          </a>
+          <Link className="cs-btn" to="/projects">
+            See the work
+          </Link>
+        </div>
+        <a className="cs-end__email" href={`mailto:${ENDING.email}`}>
+          {ENDING.email}
+        </a>
+      </section>
     </div>
   );
 }

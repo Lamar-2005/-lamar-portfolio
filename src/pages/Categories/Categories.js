@@ -17,11 +17,12 @@ import './Categories.css';
 
 const pad = (n) => String(n).padStart(2, '0');
 
+/** The channel number, printed like a TV listings magazine: a big numeral in the channel's colour over a rule. */
 function Badge({ num, color, size = 64 }) {
   return (
-    <span className="badge" style={{ background: color, width: size, height: size }}>
-      <small>NETWORK</small>
-      <b>{num}</b>
+    <span className="badge" style={{ '--c': color, '--s': `${size}px` }}>
+      <small>CH</small>
+      <b>{pad(num)}</b>
     </span>
   );
 }
@@ -121,11 +122,11 @@ export default function Categories() {
         </div>
         <nav className="cat__tabs" aria-label="Networks">
           <button type="button" className="ctab" aria-pressed={!cur} onClick={() => pick(null)} style={{ '--c': '#efe6d6' }}>
-            <span className="ctab__num">★</span> All networks
+            <span className="ctab__num">All</span> networks
           </button>
           {list.map((c) => (
             <button key={c.slug} type="button" className="ctab" aria-pressed={cur?.slug === c.slug} onClick={() => pick(c.slug)} style={{ '--c': networkOf(c.slug).color }}>
-              <span className="ctab__num">{c.screen_no}</span> {c.name}
+              <span className="ctab__num">{pad(c.screen_no)}</span> {c.name}
             </button>
           ))}
         </nav>

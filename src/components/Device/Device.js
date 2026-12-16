@@ -28,6 +28,20 @@ function Screen({ src, kind, alt, prototype, label }) {
   if (prototype && on) {
     return <iframe className="device__live" src={figmaEmbed(prototype)} title={`${label}: live prototype`} allowFullScreen />;
   }
+  // a YouTube walkthrough plays inside the device, muted and looping, without YouTube's chrome
+  const yt = kind === 'video' && src && src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{11})/);
+  if (yt) {
+    const id = yt[1];
+    return (
+      <iframe
+        className="device__live"
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&rel=0&playsinline=1`}
+        title={`${label}: walkthrough`}
+        allow="autoplay; encrypted-media; picture-in-picture"
+        loading="lazy"
+      />
+    );
+  }
   return (
     <>
       {kind === 'video' ? (

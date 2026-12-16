@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import Decrypt from '../../../components/fx/Decrypt';
 import { ReactComponent as PortfolioScript } from '../portfolio-script.svg';
 
@@ -34,6 +35,21 @@ export default function Hero({ text }) {
           </h1>
         </div>
 
+        {/* who this is, in one line, and the two things a recruiter wants next */}
+        <div className="hero__intro">
+          <p className="hero__who">
+            <b>Lamar Shehab</b> · UX/UI designer &amp; front-end developer · Cairo
+          </p>
+          <div className="hero__ctas">
+            <Link className="hero__cta hero__cta--main" to="/projects">
+              See the work
+            </Link>
+            <a className="hero__cta" href={`${process.env.PUBLIC_URL}/cv/Lamar-Shehab-CV.pdf`} download="Lamar-Shehab-CV.pdf">
+              Download CV ↓
+            </a>
+          </div>
+        </div>
+
         {/* on-screen display, like a TV channel banner */}
         <div className="hero__osd" aria-hidden="true">
           <Decrypt className="hero__osd-ch" text="CH 01 · LAMAR" />
@@ -41,7 +57,6 @@ export default function Hero({ text }) {
         </div>
         <div className="hero__osd hero__osd--bottom" aria-hidden="true">
           <span>AV-1</span>
-          <span>scroll or drag →</span>
         </div>
 
         {/* the glass: scanlines, grain, a rolling bar, the curved reflection and vignette */}

@@ -56,7 +56,7 @@ export async function fontsReady() {
   if (!document.fonts) return;
   await Promise.all([
     document.fonts.load('italic 700 120px "Bodoni Moda"'),
-    document.fonts.load('60px Anton'),
+    document.fonts.load('800 60px "Archivo Variable"'),
     document.fonts.load('40px Archivo'),
   ]).catch(() => {});
 }
@@ -65,7 +65,7 @@ export function titleCard(p, color) {
   const { c, g } = canvas();
   g.textAlign = 'center';
   g.fillStyle = color;
-  g.font = '54px Anton, Impact, sans-serif';
+  g.font = '800 54px "Archivo Variable", Arial, sans-serif';
   g.fillText(`${p.channel} · ${(p.category?.name || '').toUpperCase()}`, W / 2, 330);
   g.fillStyle = '#efe6d6';
   g.font = 'italic 700 150px "Bodoni Moda", Didot, serif';
@@ -74,7 +74,7 @@ export function titleCard(p, color) {
   g.font = '44px Archivo, Arial, sans-serif';
   g.fillText([p.type?.name, p.year].filter(Boolean).join('  ·  '), W / 2, 760);
   g.fillStyle = color;
-  g.font = '36px Anton, Impact, sans-serif';
+  g.font = '800 36px "Archivo Variable", Arial, sans-serif';
   g.fillText('A LAMAR SHEHAB PRODUCTION', W / 2, 900);
   return texture(c);
 }
@@ -83,7 +83,7 @@ export function briefCard(p, color) {
   const { c, g } = canvas();
   g.textAlign = 'left';
   g.fillStyle = color;
-  g.font = '50px Anton, Impact, sans-serif';
+  g.font = '800 50px "Archivo Variable", Arial, sans-serif';
   g.fillText('THE BRIEF', 170, 220);
   g.fillStyle = '#efe6d6';
   g.font = 'italic 54px "Bodoni Moda", Didot, serif';
@@ -96,7 +96,7 @@ export function briefCard(p, color) {
   if (goals.length) {
     y += 30;
     g.fillStyle = color;
-    g.font = '40px Anton, Impact, sans-serif';
+    g.font = '800 40px "Archivo Variable", Arial, sans-serif';
     g.fillText('THE GOAL', 170, y);
     y += 64;
     g.fillStyle = 'rgba(239,230,214,0.85)';
@@ -125,7 +125,7 @@ export function creditsCard(p, color) {
   rows.forEach(([k, v]) => {
     g.textAlign = 'right';
     g.fillStyle = color;
-    g.font = '40px Anton, Impact, sans-serif';
+    g.font = '800 40px "Archivo Variable", Arial, sans-serif';
     g.fillText(k, W / 2 - 40, y);
     g.textAlign = 'left';
     g.fillStyle = '#efe6d6';

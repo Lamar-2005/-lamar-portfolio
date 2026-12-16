@@ -64,7 +64,7 @@
 }
 .fr__label {
   margin: 0 0 10px;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -81,7 +81,7 @@
   border: 2px solid var(--cream);
   border-radius: 999px;
   background: transparent;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -111,7 +111,7 @@
   display: flex;
   gap: 14px;
   margin: 0 0 auto;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -121,7 +121,7 @@
 .title__crumb a:hover { color: var(--cream); }
 .title__presents {
   margin: 0 0 8px;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 16px;
   letter-spacing: 0.2em;
   color: var(--cream-dim);
@@ -155,7 +155,7 @@
 }
 .title__meta div { display: flex; gap: 8px; align-items: baseline; }
 .title__meta dt {
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -190,63 +190,88 @@
 }
 
 /* =====================================================================
-   2 · THE BRIEF
+   2 · THE BRIEF: one sheet, read top to bottom: the challenge, the goals in a row, the facts on a slate
    ===================================================================== */
 .fr--brief {
-  width: 820px;
-  padding: 52px 56px;
+  width: 1180px;
+  display: flex;
+  flex-direction: column;
+  padding: 52px 64px 44px;
   background:
     radial-gradient(circle at 25% 18%, rgba(255, 255, 255, 0.55), transparent 45%),
     var(--cream);
   color: var(--ink);
 }
-.fr--brief .fr__title { color: var(--oxblood); }
-.brief__quote {
-  margin: 0 0 28px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-style: italic;
-  font-size: 23px;
-  line-height: 1.35;
-  color: var(--ink);
-}
-.brief__list {
-  display: grid;
-  gap: 12px;
-  margin: 0 0 26px;
-  padding: 0;
-  list-style: none;
-}
-.brief__list li {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  font-size: 17px;
-  line-height: 1.4;
-  transition-delay: calc(var(--i) * 0.08s);
-}
-.brief__list span { font-family: var(--font-label); font-size: 22px; color: var(--cherry); }
-.brief__for {
-  margin: 0;
-  padding-top: 16px;
-  border-top: 1px solid rgba(28, 20, 21, 0.2);
-  font-size: 15px;
-  color: var(--mocha);
-}
+.fr--brief .fr__title { color: var(--oxblood); margin-bottom: 0; }
+.brief__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
 .brief__type {
-  position: absolute;
-  right: 40px;
-  bottom: 32px;
   margin: 0;
   padding: 6px 14px;
   border: 2px solid var(--cherry);
   border-radius: 4px;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 16px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--cherry);
-  rotate: -6deg;
+  rotate: -4deg;
 }
+.brief__body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+.fr--brief .fr__label { margin: 0 0 10px; color: var(--cherry); }
+.brief__quote {
+  max-width: 900px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.28;
+  color: var(--ink);
+}
+.brief__quote.is-long { font-size: 24px; }
+.brief__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: goal;
+}
+.brief__list li {
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.brief__list span {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--cherry);
+}
+/* the slate: the project's facts in one strip, like the chalk slate at the start of a take */
+.brief__slate {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 26px 0 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.brief__slate div { flex: 1 1 160px; padding: 12px 18px 14px 0; }
+.brief__slate div + div { padding-left: 18px; border-left: 1px solid rgba(28, 20, 21, 0.25); }
+.brief__slate dt {
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cherry);
+}
+.brief__slate dd { margin: 4px 0 0; font-size: 15px; line-height: 1.35; color: var(--ink); }
 
 /* =====================================================================
    3 · EVERY FRAME (film-strip gallery)
@@ -355,47 +380,91 @@
 }
 
 /* =====================================================================
-   5 · BOX OFFICE
+   5 · BOX OFFICE: the billing block from the bottom of a film poster, then what's showing next
    ===================================================================== */
 .fr--credits {
-  width: 1000px;
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  grid-template-rows: auto 1fr auto;
-  column-gap: 40px;
-  padding: 52px 56px;
-  background: radial-gradient(ellipse 80% 90% at 30% 40%, #8a141e 0%, var(--red-dark) 75%);
+  width: 1240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  padding: 44px 64px;
+  background: radial-gradient(ellipse 80% 90% at 50% 30%, #8a141e 0%, var(--red-dark) 75%);
+  text-align: center;
 }
-.fr--credits .fr__title { grid-column: 1; }
-.credits__list { grid-column: 1; margin: 0; display: grid; align-content: start; gap: 14px; }
-.credits__list div { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: baseline; }
-.credits__list dt {
-  font-family: var(--font-label);
-  font-size: 13px;
-  letter-spacing: 0.12em;
+.bill { display: flex; flex-direction: column; align-items: center; max-width: 900px; }
+.bill__presents {
+  margin: 0 0 6px;
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--pink);
 }
-.credits__list dd { margin: 0; font-size: 17px; line-height: 1.4; }
-.credits__actions { grid-column: 1; display: flex; flex-wrap: wrap; gap: 12px; }
-.credits__more { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
-.credits__more ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.credits__more a {
-  display: grid;
-  grid-template-columns: 76px 1fr;
-  gap: 12px;
-  align-items: center;
-  padding: 10px;
-  border-radius: 10px;
-  background: rgba(239, 230, 214, 0.94);
-  color: var(--ink);
-  text-decoration: none;
-  transition: translate 0.25s var(--ease-out), background 0.2s;
+.bill__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 76px;
+  line-height: 0.95;
+  color: var(--cream);
 }
-.credits__more a:hover { translate: -6px 0; background: var(--cream); }
-.credits__more img { width: 76px; height: 54px; object-fit: cover; border-radius: 4px; }
-.credits__more span { display: grid; gap: 2px; font-size: 12px; line-height: 1.3; color: var(--mocha); }
-.credits__more b { font-family: var(--font-label); font-weight: 400; font-size: 16px; color: var(--ink); }
+/* tall, tight capitals, small words between the names: exactly how a poster billing block is set */
+.bill__block {
+  margin: 0 0 14px;
+  font-family: var(--font-label); font-stretch: 62%; font-weight: 700;
+  font-size: 25px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.bill__block span { white-space: nowrap; }
+.bill__block span + span::before { content: ' · '; opacity: 0.5; }
+.bill__block small { font-size: 0.55em; font-weight: 600; letter-spacing: 0.08em; vertical-align: 0.35em; opacity: 0.75; }
+.bill__rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: var(--cream-dim);
+}
+.bill__rating i {
+  padding: 2px 8px;
+  border: 1.5px solid var(--cream-dim);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+.credits__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+.pjnext { width: 100%; }
+.pjnext__label {
+  margin: 0 0 14px;
+  text-align: center;
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.pjnext ul { display: flex; justify-content: center; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.pjnext a { display: flex; flex-direction: column; gap: 8px; width: 230px; text-decoration: none; color: var(--cream); }
+.pjnext__poster {
+  display: block;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #1c1415;
+  box-shadow: 0 0 0 3px #efe6d6, 0 20px 30px -16px #000;
+}
+.pjnext__poster img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 0.6s var(--ease-out); }
+.pjnext a:hover .pjnext__poster img { transform: scale(1.06); }
+.pjnext b { font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 20px; line-height: 1.1; }
+.pjnext__go { font-size: 13px; color: var(--pink); }
 
 /* =====================================================================
    ANIMATION
@@ -426,15 +495,44 @@
 .result__chips.is-in li { opacity: 1; scale: 1; }
 .result__chips li:hover { background: var(--cream); color: var(--ink); }
 
-/* box office: the other screenings slide in from the side */
-.credits__more[data-reveal] { opacity: 1; transform: none; }
-.credits__more li { opacity: 0; translate: 60px 0; transition: opacity 0.6s var(--ease-out), translate 0.7s var(--ease-out); transition-delay: calc(0.3s + var(--i) * 0.12s); }
-.credits__more.is-in li { opacity: 1; translate: 0 0; }
+/* box office: the billing block types itself in, then the posters for what's next rise up */
+.bill[data-reveal] { opacity: 1; transform: none; }
+.bill > * { opacity: 0; translate: 0 16px; transition: opacity 0.6s var(--ease-out), translate 0.7s var(--ease-out); }
+.bill > :nth-child(2) { transition-delay: 0.12s; }
+.bill > :nth-child(3) { transition-delay: 0.3s; }
+.bill > :nth-child(4) { transition-delay: 0.45s; }
+.bill > :nth-child(5) { transition-delay: 0.6s; }
+.bill.is-in > * { opacity: 1; translate: 0 0; }
+.pjnext[data-reveal] { opacity: 1; transform: none; }
+.pjnext li { opacity: 0; translate: 0 50px; transition: opacity 0.6s var(--ease-out), translate 0.8s var(--ease-out); transition-delay: calc(0.5s + var(--i) * 0.14s); }
+.pjnext.is-in li { opacity: 1; translate: 0 0; }
+
+/* the brief: the challenge settles, the goals tick in, the slate snaps shut */
+.brief__slate[data-reveal] { opacity: 1; transform: none; }
+.brief__slate div { opacity: 0; translate: 0 10px; transition: opacity 0.5s ease, translate 0.5s var(--ease-out); transition-delay: calc(0.5s + var(--i) * 0.1s); }
+.brief__slate.is-in div { opacity: 1; translate: 0 0; }
+.brief__slate { position: relative; border-color: transparent; }
+.brief__slate::before,
+.brief__slate::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.15s;
+}
+.brief__slate::before { top: -2px; }
+.brief__slate::after { bottom: -2px; transition-delay: 0.3s; }
+.brief__slate.is-in::before,
+.brief__slate.is-in::after { transform: scaleX(1); }
 
 /* the brief's goal list ticks in */
-.brief__list[data-reveal] { opacity: 1; transform: none; }
-.brief__list[data-reveal] li { opacity: 0; translate: -20px 0; transition: opacity 0.5s ease, translate 0.6s var(--ease-out); transition-delay: calc(0.2s + var(--i) * 0.12s); }
-.brief__list.is-in li { opacity: 1; translate: 0 0; }
+.brief__goals[data-reveal] { opacity: 1; transform: none; }
+.brief__goals[data-reveal] li { opacity: 0; translate: -20px 0; transition: opacity 0.5s ease, translate 0.6s var(--ease-out); transition-delay: calc(0.2s + var(--i) * 0.12s); }
+.brief__goals.is-in li { opacity: 1; translate: 0 0; }
 
 /* =====================================================================
    LIGHTBOX
@@ -465,7 +563,7 @@
   position: absolute;
   border: 0;
   background: none;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   color: var(--cream);
   cursor: pointer;
 }
@@ -526,7 +624,12 @@
 .pj--stack .title__name { font-size: 15vw; }
 .pj--stack .title__poster { rotate: 0deg; }
 .pj--stack .fr__title { font-size: 48px; }
-.pj--stack .brief__type { position: static; display: inline-block; margin-top: 18px; }
+.pj--stack .brief__head { flex-wrap: wrap; }
+.pj--stack .brief__quote { font-size: 22px; }
+.pj--stack .bill__title { font-size: 48px; }
+.pj--stack .bill__block { font-size: 18px; }
+.pj--stack .bill__block span { white-space: normal; }
+.pj--stack .pjnext ul { flex-direction: column; align-items: center; }
 .pj--stack .fr--frames { padding: 28px 0; }
 .pj--stack .frames__head { flex-direction: column; gap: 6px; padding: 0 20px; }
 .pj--stack .strip { overflow-x: auto; padding: 20px 20px 0; scroll-snap-type: x mandatory; }
@@ -534,8 +637,6 @@
 .pj--stack .strip__btn { height: 60vw; }
 .pj--stack .strip__caption { max-width: 70vw; }
 .pj--stack .result__pull { font-size: 32px; }
-.pj--stack .credits__more { grid-column: 1; grid-row: auto; }
-.pj--stack .credits__list div { grid-template-columns: 1fr; gap: 2px; }
 .pj--stack .lightbox { padding: 50px 10px; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -592,7 +693,7 @@
 }
 .screen__open {
   align-self: flex-start;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 14px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -602,3 +703,6 @@
 .pj--stack .screen__row { flex-wrap: wrap; justify-content: center; gap: 32px; padding: 24px 0; }
 .pj--stack .screen__item--watch .device { width: 170px; }
 .screen__row[data-reveal] { opacity: 1; transform: none; }
+/* the cover warms up a touch on hover (the CH tag sits outside the frame, so no clipping here) */
+.title__poster img { transition: filter 0.6s var(--ease-out); }
+.title__poster:hover img { filter: saturate(1.12) brightness(1.04); }

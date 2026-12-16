@@ -35,7 +35,7 @@
   height: 100%;
 }
 .faq__eyebrow {
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 15px;
   letter-spacing: 0.08em;
   color: var(--pink);
@@ -170,7 +170,7 @@
   border: 0;
   border-radius: 0 8px 8px 0;
   writing-mode: vertical-rl;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 15px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -225,7 +225,7 @@
   border-radius: 6px;
   outline: 1.5px solid var(--cherry);
   outline-offset: 3px;
-  font-family: var(--font-label);
+  font-family: var(--font-label); font-stretch: 72%; font-weight: 800;
   font-size: 22px;
   letter-spacing: 0.12em;
   text-transform: uppercase;

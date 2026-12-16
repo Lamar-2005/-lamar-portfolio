@@ -209,12 +209,12 @@ function signTexture({ ch, name, room, note, color, open }) {
   }
   g.textAlign = 'center';
   g.fillStyle = open ? color : '#8a7a72';
-  g.font = '48px Anton, Impact, sans-serif';
+  g.font = '800 48px "Archivo Variable", Arial, sans-serif';
   g.fillText(`${ch} · ${room.toUpperCase()}`, c.width / 2, 110);
   g.fillStyle = open ? '#efe6d6' : '#8a7a72';
   g.font = 'italic 700 96px "Bodoni Moda", Didot, serif';
   g.fillText(name, c.width / 2, 220, c.width - 80);
-  g.font = '40px Archivo, Arial, sans-serif';
+  g.font = '40px "Archivo Variable", Arial, sans-serif';
   g.fillStyle = open ? color : '#6a5a56';
   g.fillText(note, c.width / 2, 300);
   const tex = new THREE.CanvasTexture(c);

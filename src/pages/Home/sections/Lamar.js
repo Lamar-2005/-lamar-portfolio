@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import Halftone from '../../../components/fx/Halftone';
-import { PORTRAIT, STILLS } from '../data';
+import { PORTRAIT } from '../data';
+import { useShowreel } from '../useLiveHome';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const span = (p, from, to) => clamp((p - from) / (to - from));
@@ -14,6 +16,7 @@ const span = (p, from, to) => clamp((p - from) / (to - from));
  */
 export default function Lamar() {
   const ref = useRef(null);
+  const reel = useShowreel();
 
   useEffect(() => {
     const el = ref.current;
@@ -71,10 +74,13 @@ export default function Lamar() {
         ))}
       </p>
       <div className="lamar__band">
-        {STILLS.map((s, i) => (
-          <figure key={s.src} className={`lamar__still lamar__still--${i + 1}`} style={{ '--i': i }}>
-            <Halftone src={s.src} alt={s.alt} className="lamar__ht" cell={5} />
-          </figure>
+        {/* four of the projects, in colour: click one to open it */}
+        {reel.map((s, i) => (
+          <Link key={s.slug} to={`/projects/${s.slug}`} className={`lamar__still lamar__still--${i + 1}`} style={{ '--i': i }}>
+            {/* printed in black and white dots, like the photos were; the lens shows the real work */}
+            <Halftone src={s.image} alt={s.title} className="lamar__ht" cell={5} />
+            <span className="lamar__label">{s.title}</span>
+          </Link>
         ))}
       </div>
       <img className="lamar__portrait" src={PORTRAIT} alt="Portrait of Lamar Shehab" />
