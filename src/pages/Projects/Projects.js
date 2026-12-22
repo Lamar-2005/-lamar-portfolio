@@ -176,7 +176,7 @@ export default function Projects() {
               <p className="ap__desc">{current.summary}</p>
               <div className="ap__actions">
                 <Link className="ap-btn ap-btn--light" to={`/projects/${current.slug}`}>
-                  ▶ Watch the full project
+                  Watch the full project
                 </Link>
                 <Link className="ap-btn ap-cinema" to="/cinema">
                   Enter the cinema <span aria-hidden="true">· 3D</span>

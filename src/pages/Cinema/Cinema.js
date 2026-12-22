@@ -244,6 +244,11 @@ export default function Cinema() {
       controller.addEventListener('select', () => {
         const A = T.current.actions;
         if (!A) return;
+        // the floating back button works with controllers and with hand tracking (pinch)
+        if (A.mode !== 'lobby' && T.current.exitBtn && T.current.exitBtn.visible) {
+          xrRay.setFromXRController(controller);
+          if (xrRay.intersectObject(T.current.exitBtn).length) { A.back(); return; }
+        }
         if (A.mode === 'lobby') {
           const lobby = T.current.lobby;
           if (!lobby) return;
@@ -289,7 +294,34 @@ export default function Cinema() {
       g.fillText(hint, 512, 190, 960);
       panelTex.needsUpdate = true;
     };
-    const xrState = { turnCool: 0, stepCool: 0 };
+    // a back button that floats under the panel in rooms and films, so there is always a way out
+    const exitCanvas = document.createElement('canvas');
+    exitCanvas.width = 640;
+    exitCanvas.height = 140;
+    const exitTex = new THREE.CanvasTexture(exitCanvas);
+    exitTex.colorSpace = THREE.SRGBColorSpace;
+    const exitBtn = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.175), new THREE.MeshBasicMaterial({ map: exitTex, transparent: true }));
+    exitBtn.position.set(0, 0.68, -1.3);
+    exitBtn.rotation.x = -0.55;
+    exitBtn.visible = false;
+    rig.add(exitBtn);
+    T.current.exitBtn = exitBtn;
+    const drawExit = (label, hot) => {
+      const g = exitCanvas.getContext('2d');
+      g.clearRect(0, 0, 640, 140);
+      g.fillStyle = hot ? '#f2a7a0' : '#b0121b';
+      g.beginPath();
+      g.roundRect(6, 6, 628, 128, 64);
+      g.fill();
+      g.fillStyle = hot ? '#1c1415' : '#efe6d6';
+      g.font = '700 46px Archivo, Arial, sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(label, 320, 72, 580);
+      exitTex.needsUpdate = true;
+    };
+    const exitRay = new THREE.Raycaster();
+    const xrState = { turnCool: 0, stepCool: 0, exitDrawn: '', backHeld: {} };
     renderer.xr.addEventListener('sessionstart', () => {
       T.current.xr = true;
       rig.position.y -= 1.5; // the headset adds your real head height
@@ -401,6 +433,7 @@ export default function Cinema() {
       }
       // VR thumbsticks
       panel.visible = renderer.xr.isPresenting;
+      if (!renderer.xr.isPresenting) exitBtn.visible = false;
       if (renderer.xr.isPresenting) {
         const session = renderer.xr.getSession();
         xrState.turnCool -= dt;
@@ -417,6 +450,30 @@ export default function Cinema() {
             xrState.stepCool = 0.45;
           }
         });
+        // back: B (right) or Y (left), and the floating button
+        const A = S.actions;
+        (session ? session.inputSources : []).forEach((src) => {
+          if (!src.gamepad || !A) return;
+          const b = src.gamepad.buttons[5];
+          const held = !!(b && b.pressed);
+          if (held && !xrState.backHeld[src.handedness]) A.back();
+          xrState.backHeld[src.handedness] = held;
+        });
+        exitBtn.visible = !!A && A.mode !== 'lobby';
+        if (exitBtn.visible) {
+          let hot = false;
+          for (let i = 0; i < 2; i += 1) {
+            const c = renderer.xr.getController(i);
+            exitRay.setFromXRController(c);
+            if (exitRay.intersectObject(exitBtn).length) hot = true;
+          }
+          const label = A.mode === 'film' ? '\u2190  Back to the room' : '\u2190  Back to the lobby';
+          const key = label + hot;
+          if (key !== xrState.exitDrawn) {
+            xrState.exitDrawn = key;
+            drawExit(label, hot);
+          }
+        }
         if (S.panelText !== S.panelDrawn) {
           S.panelDrawn = S.panelText;
           setPanel(...(S.panelText || ['', '']));
@@ -568,11 +625,11 @@ export default function Cinema() {
     }
     if (item.kind === 'video') {
       const v = document.createElement('video');
+      v.crossOrigin = 'anonymous'; // before src, so the video can be drawn onto the 3D screen
       v.src = item.src;
       v.muted = true;
       v.loop = true;
       v.playsInline = true;
-      v.crossOrigin = 'anonymous';
       v.play().catch(() => {});
       const tex = new THREE.VideoTexture(v);
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -677,8 +734,8 @@ export default function Cinema() {
     mode === 'lobby'
       ? ['The lobby', 'Point at a door and pull the trigger to go in']
       : mode === 'room'
-        ? [current ? current.title : 'Nothing playing yet', 'Trigger: play this film · Left stick: next film · Grip: lobby']
-        : [film ? film.title : '', 'Trigger: next frame · Left stick: back / next · Grip: back to the room'];
+        ? [current ? current.title : 'Nothing playing yet', 'Trigger: play · Left stick: next film · B or grip: back to the lobby']
+        : [film ? film.title : '', 'Trigger: next frame · Left stick: back / next · B or grip: back to the room'];
 
   useEffect(() => {
     const onKey = (e) => {
@@ -710,7 +767,7 @@ export default function Cinema() {
       </Link>
 
       <button type="button" className="cin__menu-btn" aria-expanded={menu} aria-label="Menu" onClick={() => setMenu((m) => !m)}>
-        ☰
+        <span className="cin__burger" aria-hidden="true"><i /><i /><i /></span>
       </button>
       {menu && (
         <nav className="cin__menu" aria-label="Cinema menu">
@@ -837,7 +894,7 @@ export default function Cinema() {
                   ←
                 </button>
                 <button type="button" className="cin__watch" onClick={openFilm}>
-                  ▶ Play this film
+                  Play this film
                 </button>
                 <button type="button" onClick={() => stepFilm(1)} aria-label="Next film" disabled={films.length < 2}>
                   →
@@ -871,7 +928,7 @@ export default function Cinema() {
               ←
             </button>
             <button type="button" className="cin__watch" onClick={() => stepSlide(1)} disabled={slide >= reel.length - 1}>
-              {reel.length && slide >= reel.length - 1 ? 'The end' : 'Next frame ▶'}
+              {reel.length && slide >= reel.length - 1 ? 'The end' : 'Next frame →'}
             </button>
             <button type="button" onClick={() => stepSlide(1)} aria-label="Next frame" disabled={slide >= reel.length - 1}>
               →

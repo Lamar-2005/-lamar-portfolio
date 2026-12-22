@@ -4,3 +4,6 @@ build
 .env.local
 .DS_Store
 npm-debug.log*
+
+_claude-build-source.tgz
+lamarshehab-hostinger-upload.zip

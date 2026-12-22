@@ -90,7 +90,7 @@ function Lightbox({ items, index, onClose, onMove }) {
         →
       </button>
       <button type="button" className="lightbox__close" onClick={onClose}>
-        Close ✕
+        Close
       </button>
     </div>
   );
@@ -198,7 +198,7 @@ export default function Project() {
                 <div className="title__actions">
                   {gallery.length > 0 && (
                     <button type="button" className="pj-btn pj-btn--light" onClick={() => setOpen(0)}>
-                      ▶ Watch the frames
+                      Watch the frames
                     </button>
                   )}
                   {p.live_url && (

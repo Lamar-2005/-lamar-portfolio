@@ -130,7 +130,7 @@ export default function Halftone({
       onPointerMove={move}
       onClick={toggle}
     >
-      <img ref={img} src={src} alt={alt} className={imgClassName} loading={loading} draggable="false" />
+      <img ref={img} src={src} alt={alt} className={imgClassName} loading={loading} draggable="false" crossOrigin="anonymous" />
       <canvas ref={canvas} className="ht__dots" aria-hidden="true" />
     </span>
   );

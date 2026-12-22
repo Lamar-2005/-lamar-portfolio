@@ -193,7 +193,7 @@ button.cin__watch { border: 0; cursor: pointer; }
 }
 .cin__ctrl .cin__watch:hover:not(:disabled) { background: var(--pink); border-color: transparent; }
 
-/* ---------- menu (☰) ---------- */
+/* ---------- menu ---------- */
 .cin__menu-btn {
   position: absolute;
   top: 22px;
@@ -208,6 +208,8 @@ button.cin__watch { border: 0; cursor: pointer; }
   cursor: pointer;
 }
 .cin__menu-btn:hover { background: var(--cherry); }
+.cin__burger { display: inline-flex; flex-direction: column; gap: 4px; vertical-align: middle; }
+.cin__burger i { display: block; width: 16px; height: 2px; border-radius: 1px; background: currentColor; }
 .cin__menu {
   position: absolute;
   top: 74px;

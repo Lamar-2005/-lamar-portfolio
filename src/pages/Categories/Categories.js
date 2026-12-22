@@ -184,8 +184,8 @@ export default function Categories() {
                 <p className="net__tools">{networkOf(cur.slug).tools.join(' · ')}</p>
               </div>
               <div className="net__arrows">
-                <button type="button" className="carrow" onClick={() => scrollRow(-1)} aria-label="Scroll left">◀</button>
-                <button type="button" className="carrow" onClick={() => scrollRow(1)} aria-label="Scroll right">▶</button>
+                <button type="button" className="carrow" onClick={() => scrollRow(-1)} aria-label="Scroll left">←</button>
+                <button type="button" className="carrow" onClick={() => scrollRow(1)} aria-label="Scroll right">→</button>
               </div>
             </div>
             <div className="cat__row cat__row--shows" ref={rowRef}>
